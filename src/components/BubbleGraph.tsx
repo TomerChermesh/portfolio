@@ -4,10 +4,19 @@ import { BubbleConfig, BubbleGraphProps } from '../types/bubble'
 import { BUBBLE_RADIUS } from '../constants/bubbles'
 import AccountCircleIcon from '@mui/icons-material/AccountCircle'
 import { CENTER_ICON_STYLE } from '../constants/style'
+import { BubblePreview } from './BubblePreview'
 
 
 export const BubbleGraph: React.FC<BubbleGraphProps> = ({bubbles, toChangeCenterIcon, initialCenterIcon}) => {
     const [centerIcon, setCenterIcon] = useState<React.ReactNode | null>(initialCenterIcon ?? null)
+    const [hoveredId, setHoveredId] = useState<string | null>(null)
+    const [mountedPreviewIds, setMountedPreviewIds] = useState<string[]>([])
+
+    const handleBubbleEnter = (bubble: BubbleConfig): void => {
+        if (!bubble.preview || !window.matchMedia('(hover: hover)').matches) return
+        setHoveredId(bubble.id)
+        if (!mountedPreviewIds.includes(bubble.id)) setMountedPreviewIds([...mountedPreviewIds, bubble.id])
+    }
 
     const handleBubbleClick = (bubble: BubbleConfig): void => {
         if (toChangeCenterIcon) setCenterIcon(bubble.icon)
@@ -40,7 +49,13 @@ export const BubbleGraph: React.FC<BubbleGraphProps> = ({bubbles, toChangeCenter
                 const top: number = 50 + BUBBLE_RADIUS * Math.sin(angle)
 
                 return (
-                    <Box key={bubble.id} className='orbit-bubble-wrapper' style={{left: `${left}%`, top: `${top}%`}}>
+                    <Box
+                        key={bubble.id}
+                        className='orbit-bubble-wrapper'
+                        style={{left: `${left}%`, top: `${top}%`}}
+                        onMouseEnter={(): void => handleBubbleEnter(bubble)}
+                        onMouseLeave={(): void => setHoveredId(null)}
+                    >
                         <ButtonBase className='orbit-bubble' onClick={(): void => handleBubbleClick(bubble)} disableRipple>
                             <Box className='orbit-inner'>
                                 <Box className='orbit-icon'>{bubble.icon}</Box>
@@ -50,6 +65,12 @@ export const BubbleGraph: React.FC<BubbleGraphProps> = ({bubbles, toChangeCenter
                     </Box>
                 )
             })}
+
+            {bubbles
+                .filter((bubble: BubbleConfig) => bubble.preview && mountedPreviewIds.includes(bubble.id))
+                .map((bubble: BubbleConfig) => (
+                    <BubblePreview key={bubble.id} preview={bubble.preview!} visible={hoveredId === bubble.id}/>
+                ))}
         </Box>
     )
 }

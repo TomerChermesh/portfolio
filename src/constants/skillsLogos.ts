@@ -1,4 +1,7 @@
+import AI_AGENT_SKILLS_LOGO from '../assets/images/skills/ai_agent_skills.svg'
 import AWS_LOGO from '../assets/images/skills/aws.svg'
+import AZURE_OPENAI_LOGO from '../assets/images/skills/azure_openai.svg'
+import BIGQUERY_LOGO from '../assets/images/skills/bigquery.svg'
 import C_SHARP_LOGO from '../assets/images/skills/c_sharp.svg'
 import CI_CD_LOGO from '../assets/images/skills/ci_cd.svg'
 import CSS_LOGO from '../assets/images/skills/css.svg'
@@ -21,11 +24,15 @@ import PYQT_LOGO from '../assets/images/skills/pyqt.svg'
 import REACT_LOGO from '../assets/images/skills/react.svg'
 import REDUX_LOGO from '../assets/images/skills/redux.svg'
 import SQL_LOGO from '../assets/images/skills/sql.svg'
+import STUDIO_3T_LOGO from '../assets/images/skills/studio_3t.svg'
 import TRELLO_LOGO from '../assets/images/skills/trello.svg'
 import TYPESCRIPT_LOGO from '../assets/images/skills/typescript.svg'
 
 export {
+    AI_AGENT_SKILLS_LOGO,
     AWS_LOGO,
+    AZURE_OPENAI_LOGO,
+    BIGQUERY_LOGO,
     C_SHARP_LOGO,
     CI_CD_LOGO,
     CSS_LOGO,
@@ -48,6 +55,7 @@ export {
     REACT_LOGO,
     REDUX_LOGO,
     SQL_LOGO,
+    STUDIO_3T_LOGO,
     TRELLO_LOGO,
     TYPESCRIPT_LOGO
 }

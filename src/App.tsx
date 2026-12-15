@@ -10,6 +10,7 @@ import { ProjectsBubbleGraph } from './components/ProjectsBubbleGraph'
 import { ActivitiesView } from './views/ActivitiesView'
 import { SkillsView } from './views/SkillsView'
 import Footer from './components/Footer'
+import { BuyMeCoffeeButton } from './components/BuyMeCoffeeButton'
 
 export type View = | 'home' | 'experience' | 'education' | 'interests' | 'projects' | 'activities' | 'skills'
 
@@ -44,6 +45,7 @@ function App() {
                     }}
                 >
                     <Container maxWidth='lg' sx={{ position: 'relative', width: '100%', px: {xs: 2, sm: 3} }}>
+                        <BuyMeCoffeeButton/>
                         {view === 'home' && (<HomeBubbleGraph onChangeView={setView}/>)}
                         {view !== 'home' && (
                             <Box sx={{ position: 'relative'  }}>

@@ -1,13 +1,15 @@
 import React, { useRef, useState, useCallback, RefObject } from 'react'
 import { Box, Card, CardContent, Typography } from '@mui/material'
+import type { ResponsiveStyleValue } from '@mui/system'
 import type { JobExperience, Role } from '../types/experience'
 
 type props = {
     title: string
     jobsCardsInfo: JobExperience[]
+    cardHeight?: ResponsiveStyleValue<string | number>
 }
 
-export const JobCardsSlider: React.FC<props> = ({title, jobsCardsInfo}) => {
+export const JobCardsSlider: React.FC<props> = ({title, jobsCardsInfo, cardHeight = '60vh'}) => {
     const [activeIndex, setActiveIndex] = useState<number>(0)
     const scrollRef: RefObject<HTMLDivElement | null> = useRef<HTMLDivElement | null>(null)
 
@@ -51,7 +53,7 @@ export const JobCardsSlider: React.FC<props> = ({title, jobsCardsInfo}) => {
                                     border: '1px solid rgba(148,163,184,0.5)',
                                     boxShadow: '0 18px 50px rgba(15,23,42,0.9)',
                                     width: {xs: '100%', sm: '80%', md: '65%'},
-                                    height: '60vh',
+                                    height: cardHeight,
                                     display: 'flex',
                                     flexDirection: 'column',
                                     overflowY: 'auto'

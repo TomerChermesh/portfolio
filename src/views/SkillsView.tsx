@@ -3,7 +3,10 @@ import { Box, Typography } from '@mui/material'
 import { SkillCard } from '../components/SkillsCard'
 import { SkillCategory } from '../types/skill'
 import {
+    AI_AGENT_SKILLS_LOGO,
     AWS_LOGO,
+    AZURE_OPENAI_LOGO,
+    BIGQUERY_LOGO,
     C_SHARP_LOGO,
     CI_CD_LOGO,
     CSS_LOGO,
@@ -26,6 +29,7 @@ import {
     REACT_LOGO,
     REDUX_LOGO,
     SQL_LOGO,
+    STUDIO_3T_LOGO,
     TRELLO_LOGO,
     TYPESCRIPT_LOGO
 } from '../constants/skillsLogos'
@@ -56,7 +60,9 @@ const skills: SkillCategory[] = [
         title: 'Databases',
         logos: [
             { id: 'db-1', icon: POSTGRESQL_LOGO, label: 'PostgreSQL' },
-            { id: 'db-2', icon: MONGODB_LOGO, label: 'MongoDB' }
+            { id: 'db-2', icon: MONGODB_LOGO, label: 'MongoDB' },
+            { id: 'db-3', icon: BIGQUERY_LOGO, label: 'BigQuery' },
+            { id: 'db-4', icon: STUDIO_3T_LOGO, label: 'Studio 3T' }
         ]
     },
     {
@@ -64,8 +70,9 @@ const skills: SkillCategory[] = [
         logos: [
             { id: 'dc-1', icon: DOCKER_LOGO, label: 'Docker' },
             { id: 'dc-2', icon: AWS_LOGO, label: 'AWS' },
-            { id: 'dc-3', icon: GCP_LOGO, label: 'GCP' },
-            { id: 'dc-4', icon: CI_CD_LOGO, label: 'CI/CD' }
+            { id: 'dc-3', icon: GCP_LOGO, label: 'GCP (Google Cloud Platform)' },
+            { id: 'dc-4', icon: AZURE_OPENAI_LOGO, label: 'Azure OpenAI' },
+            { id: 'dc-5', icon: CI_CD_LOGO, label: 'CI/CD' }
         ]
     },
     {
@@ -77,13 +84,14 @@ const skills: SkillCategory[] = [
         ]
     },
     {
-        title: 'Project Management & Collaboration Tools',
+        title: 'Tools & Collaboration',
         logos: [
             { id: 't-1', icon: GIT_LOGO, label: 'Git' },
             { id: 't-2', icon: GRAFANA_LOGO, label: 'Grafana' },
             { id: 't-3', icon: JIRA_LOGO, label: 'Jira' },
             { id: 't-4', icon: TRELLO_LOGO, label: 'Trello' },
-            { id: 't-5', icon: MICROSOFT_OFFICE_LOGO, label: 'Microsoft Office' }
+            { id: 't-5', icon: MICROSOFT_OFFICE_LOGO, label: 'Microsoft Office' },
+            { id: 't-6', icon: AI_AGENT_SKILLS_LOGO, label: 'AI Agent & Skills' }
         ]
     }
 ]

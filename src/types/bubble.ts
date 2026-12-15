@@ -6,6 +6,13 @@ export type BubbleConfig = {
   icon: React.ReactNode
   label?: string
   onClick?: () => void
+  preview?: BubblePreview
+}
+
+export type BubblePreview = {
+  url: string
+  // Static image for sites that refuse to be embedded in an iframe (e.g. GitHub)
+  image?: string
 }
 
 export type BubbleGraphProps = {

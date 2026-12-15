@@ -4,101 +4,79 @@ import FPL_PROJECT_IMG from '../assets/images/fpl_chermesh_logo.svg'
 import STADIUMAP_PROJECT_IMG from '../assets/images/stadiumap_logo.svg'
 import TIC_TAC_TOE_LOGO from '../assets/images/tictactoe_logo.svg'
 import CENTRIQ_LOGO from '../assets/images/centriq_logo.svg'
+import BALLOAN_LOGO from '../assets/images/balloan_logo.svg'
 
 import { openExternal } from '../utils/external'
 import { BubbleGraph } from './BubbleGraph'
 import { BubbleConfig } from '../types/bubble'
-import { PROJECT_CENTRIQ, PROJECT_FPL_MLI, PROJECT_STADIUMAP, PROJECT_TICTACTOE } from '../constants/links'
+import { PROJECT_BALLOAN, PROJECT_CENTRIQ, PROJECT_FPL_MLI, PROJECT_STADIUMAP, PROJECT_TICTACTOE } from '../constants/links'
 import FolderSpecialIcon from '@mui/icons-material/FolderSpecial'
 import { CENTER_ICON_STYLE } from '../constants/style'
 
+const LOGO_BASE_SIZE = {xs: 30, sm: 40}
+
+const githubPreviewImage = (repoUrl: string): string =>
+  `https://opengraph.githubassets.com/1/${repoUrl.replace('https://github.com/', '').replace(/\/$/, '')}`
+
+// Logo SVGs are cropped to a square viewBox around their content. `fill` is the share of that
+// square the logo covers, so sizing by 1/sqrt(fill) gives every logo the same visual area
+const ProjectLogo: React.FC<{src: string, alt: string, fill: number}> = ({src, alt, fill}) => {
+  const factor: number = 1 / Math.sqrt(fill)
+  const size = {xs: Math.round(LOGO_BASE_SIZE.xs * factor), sm: Math.round(LOGO_BASE_SIZE.sm * factor)}
+
+  return (
+    <Box
+      component='img'
+      src={src}
+      alt={alt}
+      sx={{
+        width: size,
+        height: size,
+        objectFit: 'contain',
+        transition: 'transform 0.2s ease-out',
+        '&:hover': {transform: 'scale(1.15)'},
+      }}
+    />
+  )
+}
 
 export const ProjectsBubbleGraph: React.FC = () => {
   const bubbles: BubbleConfig[] = [
     {
       id: 'fpl',
-      icon: (
-        <Box
-          component='img'
-          src={FPL_PROJECT_IMG}
-          alt='FPL Mini-League Insights'
-          sx={{
-            width: 90,
-            height: 60,
-            borderRadius: '50%',
-            transition: 'transform 0.2s ease-out',
-            '&:hover': {
-              transform: 'scale(1.15)',
-            }
-          }}
-        />
-      ),
+      icon: <ProjectLogo src={FPL_PROJECT_IMG} alt='FPL Mini-League Insights' fill={0.89}/>,
       label: 'FPL Mini-Leagues Insights',
-      onClick: () => openExternal(PROJECT_FPL_MLI)
+      onClick: () => openExternal(PROJECT_FPL_MLI),
+      preview: {url: PROJECT_FPL_MLI},
     },
     {
       id: 'tictactoe',
-      icon: (
-        <Box
-          component='img'
-          src={TIC_TAC_TOE_LOGO}
-          alt='TicTacToe Project'
-          sx={{
-            width: 90,
-            height: 60,
-            borderRadius: '50%',
-            transition: 'transform 0.2s ease-out',
-            '&:hover': {
-              transform: 'scale(1.15)',
-            }
-          }}
-        />
-      ),
+      icon: <ProjectLogo src={TIC_TAC_TOE_LOGO} alt='TicTacToe Project' fill={0.53}/>,
       label: 'TicTacToe Project',
-      onClick: () => openExternal(PROJECT_TICTACTOE)
+      onClick: () => openExternal(PROJECT_TICTACTOE),
+      preview: {url: PROJECT_TICTACTOE, image: githubPreviewImage(PROJECT_TICTACTOE)},
     },
     {
       id: 'centriq',
-      icon: (
-        <Box
-          component='img'
-          src={CENTRIQ_LOGO}
-          alt='Centriq Project'
-          sx={{
-            width: 100,
-            height: 100,
-            borderRadius: '50%',
-            transition: 'transform 0.2s ease-out',
-            '&:hover': {
-              transform: 'scale(1.15)',
-            }
-          }}
-        />
-      ),
+      icon: <ProjectLogo src={CENTRIQ_LOGO} alt='Centriq Project' fill={0.5}/>,
       label: 'Centriq Project',
-      onClick: () => openExternal(PROJECT_CENTRIQ)
+      onClick: () => openExternal(PROJECT_CENTRIQ),
+      preview: {url: PROJECT_CENTRIQ, image: githubPreviewImage(PROJECT_CENTRIQ)},
     },
     {
       id: 'stadiumap',
-      icon: (
-        <Box
-          component='img'
-          src={STADIUMAP_PROJECT_IMG}
-          alt='Stadiumap'
-          sx={{
-            width: 90,
-            height: 60,
-            borderRadius: '50%',
-            transition: 'transform 0.2s ease-out',
-            '&:hover': {
-              transform: 'scale(1.15)',
-            },
-          }}
-        />
-      ),
+      icon: <ProjectLogo src={STADIUMAP_PROJECT_IMG} alt='Stadiumap' fill={0.58}/>,
       label: 'Stadiumap (with Gemini 3 Pro)',
-      onClick: () => openExternal(PROJECT_STADIUMAP)
-    }
+      onClick: () => openExternal(PROJECT_STADIUMAP),
+      preview: {url: PROJECT_STADIUMAP},
+    },
+    {
+      id: 'balloan',
+      icon: <ProjectLogo src={BALLOAN_LOGO} alt='Balloan' fill={0.54}/>,
+      label: 'Balloan',
+      onClick: () => openExternal(PROJECT_BALLOAN),
+      preview: {url: PROJECT_BALLOAN},
+    },
   ]
 
   return (
