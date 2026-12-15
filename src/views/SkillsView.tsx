@@ -12,6 +12,7 @@ import {
     CSS_LOGO,
     DOCKER_LOGO,
     FASTAPI_LOGO,
+    FIREBASE_LOGO,
     FLASK_LOGO,
     GCP_LOGO,
     GIT_LOGO,
@@ -71,8 +72,9 @@ const skills: SkillCategory[] = [
             { id: 'dc-1', icon: DOCKER_LOGO, label: 'Docker' },
             { id: 'dc-2', icon: AWS_LOGO, label: 'AWS' },
             { id: 'dc-3', icon: GCP_LOGO, label: 'GCP (Google Cloud Platform)' },
-            { id: 'dc-4', icon: AZURE_OPENAI_LOGO, label: 'Azure OpenAI' },
-            { id: 'dc-5', icon: CI_CD_LOGO, label: 'CI/CD' }
+            { id: 'dc-4', icon: FIREBASE_LOGO, label: 'Firebase' },
+            { id: 'dc-5', icon: AZURE_OPENAI_LOGO, label: 'Azure OpenAI' },
+            { id: 'dc-6', icon: CI_CD_LOGO, label: 'CI/CD' }
         ]
     },
     {

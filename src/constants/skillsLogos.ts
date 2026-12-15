@@ -7,6 +7,7 @@ import CI_CD_LOGO from '../assets/images/skills/ci_cd.svg'
 import CSS_LOGO from '../assets/images/skills/css.svg'
 import DOCKER_LOGO from '../assets/images/skills/docker.svg'
 import FASTAPI_LOGO from '../assets/images/skills/fastapi.svg'
+import FIREBASE_LOGO from '../assets/images/skills/firebase.svg'
 import FLASK_LOGO from '../assets/images/skills/flask.svg'
 import GCP_LOGO from '../assets/images/skills/gcp.svg'
 import GIT_LOGO from '../assets/images/skills/git.svg'
@@ -38,6 +39,7 @@ export {
     CSS_LOGO,
     DOCKER_LOGO,
     FASTAPI_LOGO,
+    FIREBASE_LOGO,
     FLASK_LOGO,
     GCP_LOGO,
     GIT_LOGO,
