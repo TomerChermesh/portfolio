@@ -1,14 +1,14 @@
 [
   {
     "name": "Epilog",
-    "intro": "",
+    "intro": "AI-powered care companion for people facing serious illness. Sole developer in a fast-paced startup of fewer than 10 people.",
     "isCurrent": true,
     "location": "Tel-Aviv, Israel",
     "roles": [
       {
         "name": "Full-Stack Developer",
         "years": "2025-Present",
-        "description": ""
+        "description": "- Own multiple production apps end to end with React TypeScript, Python Flask, and MongoDB\n- Designed a multi-layer agent pipeline (Claude, OpenAI) and built 20+ agents at 80%+ accuracy\n- Created an in-house evaluation system that measures and improves prompts and agents\n- Manage GCP infrastructure: Cloud Run jobs, Cloud Build, load balancing, monitoring, security\n- Built data pipelines from MongoDB to BigQuery, including the design of the analytics tables\n- Take on product work, specifying features from business needs through to delivery"
       }
     ],
     "link": "https://epilog.world/",
