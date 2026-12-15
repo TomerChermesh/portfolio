@@ -44,8 +44,8 @@ export const ProjectsBubbleGraph: React.FC = () => {
   const bubbles: BubbleConfig[] = [
     {
       id: 'fpl',
-      icon: <ProjectLogo src={FPL_PROJECT_IMG} alt='FPL Mini-League Insights' fill={0.89}/>,
-      label: 'FPL Mini-Leagues Insights',
+      icon: <ProjectLogo src={FPL_PROJECT_IMG} alt='FPL Admin' fill={0.89}/>,
+      label: 'FPL Admin',
       onClick: () => openExternal(PROJECT_FPL_MLI),
       preview: {url: PROJECT_FPL_MLI},
     },
@@ -66,7 +66,7 @@ export const ProjectsBubbleGraph: React.FC = () => {
     {
       id: 'stadiumap',
       icon: <ProjectLogo src={STADIUMAP_PROJECT_IMG} alt='Stadiumap' fill={0.58}/>,
-      label: 'Stadiumap (with Gemini 3 Pro)',
+      label: 'Stadiumap',
       onClick: () => openExternal(PROJECT_STADIUMAP),
       preview: {url: PROJECT_STADIUMAP},
     },
