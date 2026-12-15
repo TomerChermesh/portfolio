@@ -10,14 +10,11 @@
     "strict": true,
     "forceConsistentCasingInFileNames": true,
     "module": "ESNext",
-    "moduleResolution": "Node",
+    "moduleResolution": "bundler",
     "resolveJsonModule": true,
     "isolatedModules": true,
     "noEmit": true,
     "jsx": "react-jsx"
   },
-  "include": [
-    "src",
-    "../../../Library/Caches/JetBrains/PyCharm2023.3/javascript/typings/node/22.14.1/node_modules/@types/node/module.d.ts"
-  ]
+  "include": ["src"]
 }
