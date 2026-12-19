@@ -46,7 +46,7 @@ export const HomeBubbleGraph: React.FC<HomeBubbleGraphProps> = ({ onChangeView }
     },
     {
       id: 'skills',
-      label: 'Skills',
+      label: 'Tech Stack',
       icon: <FitnessCenterIcon sx={ICON_STYLE} />,
       onClick: () => onChangeView('skills'),
     },
