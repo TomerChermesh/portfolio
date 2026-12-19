@@ -10,18 +10,26 @@ import { BubblePreview } from './BubblePreview'
 export const BubbleGraph: React.FC<BubbleGraphProps> = ({bubbles, toChangeCenterIcon, initialCenterIcon}) => {
     const [centerIcon, setCenterIcon] = useState<React.ReactNode | null>(initialCenterIcon ?? null)
     const [hoveredId, setHoveredId] = useState<string | null>(null)
+    const [tappedId, setTappedId] = useState<string | null>(null)
     const [mountedPreviewIds, setMountedPreviewIds] = useState<string[]>([])
 
+    const canHover = (): boolean => window.matchMedia('(hover: hover)').matches
+
     const handleBubbleEnter = (bubble: BubbleConfig): void => {
-        if (!bubble.preview || !window.matchMedia('(hover: hover)').matches) return
+        if (!canHover()) return
         setHoveredId(bubble.id)
-        if (!mountedPreviewIds.includes(bubble.id)) setMountedPreviewIds([...mountedPreviewIds, bubble.id])
+        if (bubble.preview && !mountedPreviewIds.includes(bubble.id)) setMountedPreviewIds([...mountedPreviewIds, bubble.id])
     }
 
     const handleBubbleClick = (bubble: BubbleConfig): void => {
         if (toChangeCenterIcon) setCenterIcon(bubble.icon)
+        // On touch screens there is no hover, so a tap shows the bubble's name in the center
+        if (!canHover()) setTappedId(bubble.id)
         if (bubble.onClick) bubble.onClick()
     }
+
+    // The center circle shows the name of the hovered (or tapped) bubble, instead of a tooltip that other bubbles could cover
+    const labelled: BubbleConfig | undefined = bubbles.find(b => b.id === (hoveredId ?? tappedId))
 
     return (
         <Box className='bubble-graph'>
@@ -35,9 +43,20 @@ export const BubbleGraph: React.FC<BubbleGraphProps> = ({bubbles, toChangeCenter
                                 fontSize: {xs: 24, sm: 32},
                                 bgcolor: 'rgba(15,23,42,0.95)',
                                 color: '#e5e7eb',
+                                position: 'relative',
                             }}
                         >
-                            {centerIcon ?? (<AccountCircleIcon sx={CENTER_ICON_STYLE} />)}
+                            <Box className={`center-content${labelled ? ' is-hidden' : ''}`}>
+                                {centerIcon ?? (<AccountCircleIcon sx={CENTER_ICON_STYLE} />)}
+                            </Box>
+                            <Box className={`center-content center-label${labelled ? '' : ' is-hidden'}`} aria-live='polite'>
+                                {labelled && (
+                                    <>
+                                        <Box className='center-label-icon'>{labelled.icon}</Box>
+                                        <Typography className='center-label-text'>{labelled.label}</Typography>
+                                    </>
+                                )}
+                            </Box>
                         </Avatar>
                     </Box>
                 </Box>
@@ -56,12 +75,16 @@ export const BubbleGraph: React.FC<BubbleGraphProps> = ({bubbles, toChangeCenter
                         onMouseEnter={(): void => handleBubbleEnter(bubble)}
                         onMouseLeave={(): void => setHoveredId(null)}
                     >
-                        <ButtonBase className='orbit-bubble' onClick={(): void => handleBubbleClick(bubble)} disableRipple>
+                        <ButtonBase
+                            className='orbit-bubble'
+                            onClick={(): void => handleBubbleClick(bubble)}
+                            aria-label={typeof bubble.label === 'string' ? bubble.label : undefined}
+                            disableRipple
+                        >
                             <Box className='orbit-inner'>
                                 <Box className='orbit-icon'>{bubble.icon}</Box>
                             </Box>
                         </ButtonBase>
-                        <Typography className='orbit-label-hover'>{bubble.label}</Typography>
                     </Box>
                 )
             })}
