@@ -8,7 +8,7 @@ const Footer: React.FC = () => {
       sx={{ py: 2, textAlign: 'center', mt: 'auto' }}
     >
       <Typography variant='body2'>
-          <b>© 2026 by Tomer Chermesh</b> // last updated: December 2026
+          <b>© 2026 by Tomer Chermesh</b> // last updated: Dec 2026
       </Typography>
     </Box>
   )

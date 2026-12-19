@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { Box, Typography } from '@mui/material'
 import LocalCafeOutlinedIcon from '@mui/icons-material/LocalCafeOutlined'
 import { BUY_ME_A_COFFEE } from '../constants/links'
@@ -6,7 +6,33 @@ import { BUY_ME_A_COFFEE } from '../constants/links'
 // Below this width there isn't enough margin to the right of the container to expand rightwards
 const EXPAND_RIGHT_MEDIA = '@media (min-width: 1420px)'
 
+const EXPANDED_STYLE = {
+  maxWidth: 180,
+  color: '#e5e7eb',
+  borderColor: 'rgba(148,163,184,0.6)',
+  '& .bmc-label': {opacity: 1, transitionDelay: '0.1s'},
+}
+
 export const BuyMeCoffeeButton: React.FC = () => {
+  // Touch screens have no hover: the first tap opens the button, a second tap follows the link
+  const [open, setOpen] = useState<boolean>(false)
+  const ref = useRef<HTMLAnchorElement | null>(null)
+
+  useEffect(() => {
+    if (!open) return
+    const close = (event: PointerEvent): void => {
+      if (!ref.current?.contains(event.target as Node)) setOpen(false)
+    }
+    document.addEventListener('pointerdown', close)
+    return () => document.removeEventListener('pointerdown', close)
+  }, [open])
+
+  const handleClick = (event: React.MouseEvent<HTMLAnchorElement>): void => {
+    if (window.matchMedia('(hover: hover)').matches || open) return
+    event.preventDefault()
+    setOpen(true)
+  }
+
   return (
     <Box
       sx={{
@@ -20,6 +46,9 @@ export const BuyMeCoffeeButton: React.FC = () => {
     >
       <Box
         component='a'
+        ref={ref}
+        onClick={handleClick}
+        className={open ? 'is-open' : undefined}
         href={BUY_ME_A_COFFEE}
         target='_blank'
         rel='noreferrer'
@@ -52,12 +81,10 @@ export const BuyMeCoffeeButton: React.FC = () => {
             opacity: 0,
             transition: 'opacity 0.2s ease',
           },
-          '&:hover, &:focus-visible': {
-            maxWidth: 180,
-            color: '#e5e7eb',
-            borderColor: 'rgba(148,163,184,0.6)',
-            '& .bmc-label': {opacity: 1, transitionDelay: '0.1s'},
+          '@media (hover: hover)': {
+            '&:hover': EXPANDED_STYLE,
           },
+          '&:focus-visible, &.is-open': EXPANDED_STYLE,
         }}
       >
         <Box sx={{ width: 26, flexShrink: 0, display: 'flex', justifyContent: 'center' }}>

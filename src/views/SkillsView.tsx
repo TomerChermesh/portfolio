@@ -99,15 +99,23 @@ const skills: SkillCategory[] = [
 ]
 
 
+const canHover = (): boolean => window.matchMedia('(hover: hover)').matches
+
 export const SkillsView: React.FC = () => {
     const [activeId, setActiveId] = useState<string | null>(null)
+    const touch: boolean = !canHover()
 
-    const handleHover = (id: string) => {
-        setActiveId(id)
+    // Desktop: hover shows the name. Touch screens: a tap shows it, tapping the same icon again hides it.
+    const handleHover = (id: string): void => {
+        if (canHover()) setActiveId(id)
     }
 
-    const handleLeave = () => {
-        setActiveId(null)
+    const handleLeave = (): void => {
+        if (canHover()) setActiveId(null)
+    }
+
+    const handleTap = (id: string): void => {
+        if (!canHover()) setActiveId(current => current === id ? null : id)
     }
 
     const activeSkill = skills
@@ -116,25 +124,6 @@ export const SkillsView: React.FC = () => {
 
     return (
         <Box sx={{ width: '100%', pb: {xs: 8, sm: 0}, pt: {xs: 0, sm: 6} }}>
-            <Typography 
-                variant='h6'
-                sx={{
-                    position: 'fixed',
-                    bottom: {xs: 180, sm: 140},
-                    left: '50%',
-                    transform: 'translateX(-50%)',
-                    textAlign: 'center',
-                    fontFamily: ['system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'sans-serif'].join(','),
-                    color: '#e5e7eb',
-                    opacity: activeSkill ? 1 : 0,
-                    transition: 'opacity 0.2s ease',
-                    pointerEvents: 'none',
-                    width: 'auto',
-                }}
-            >
-                {activeSkill?.label}
-            </Typography>
-            
             <Box
                 sx={{
                     width: '100%',
@@ -154,10 +143,44 @@ export const SkillsView: React.FC = () => {
                         key={category.title}
                         title={category.title}
                         logos={category.logos}
+                        activeId={activeId}
                         onHover={handleHover}
                         onLeave={handleLeave}
+                        onTap={handleTap}
                     />
                 ))}
+            </Box>
+
+            <Box
+                aria-live='polite'
+                sx={{
+                    mt: {xs: 3.5, sm: 6},
+                    minHeight: {xs: 36, sm: 40},
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    textAlign: 'center',
+                    px: 2,
+                }}
+            >
+                {activeSkill ? (
+                    <Typography
+                        variant='h6'
+                        sx={{
+                            color: '#e5e7eb',
+                            fontFamily: ['system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'sans-serif'].join(','),
+                            px: 2.5,
+                            py: 0.5,
+                            borderRadius: 999,
+                            border: '1px solid rgba(59,130,246,0.4)',
+                            bgcolor: 'rgba(15,23,42,0.85)',
+                        }}
+                    >
+                        {activeSkill.label}
+                    </Typography>
+                ) : touch && (
+                    <Typography sx={{ color: '#9ca3af', fontSize: 13 }}>Tap an icon to see its name</Typography>
+                )}
             </Box>
         </Box>
     )
