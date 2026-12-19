@@ -8,7 +8,7 @@ import AutoAwesomeIcon from '@mui/icons-material/AutoAwesome'
 import LinkedInIcon from '@mui/icons-material/LinkedIn'
 import GitHubIcon from '@mui/icons-material/GitHub'
 import FolderSpecialIcon from '@mui/icons-material/FolderSpecial'
-import FitnessCenterIcon from '@mui/icons-material/FitnessCenter'
+import HandymanIcon from '@mui/icons-material/Handyman'
 import ExtensionIcon from '@mui/icons-material/Extension'
 
 import { downloadCv, openExternal } from '../utils/external'
@@ -46,8 +46,8 @@ export const HomeBubbleGraph: React.FC<HomeBubbleGraphProps> = ({ onChangeView }
     },
     {
       id: 'skills',
-      label: 'Skills',
-      icon: <FitnessCenterIcon sx={ICON_STYLE} />,
+      label: 'Toolbox',
+      icon: <HandymanIcon sx={ICON_STYLE} />,
       onClick: () => onChangeView('skills'),
     },
     {
