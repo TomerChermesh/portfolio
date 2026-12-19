@@ -9,6 +9,7 @@ import LinkedInIcon from '@mui/icons-material/LinkedIn'
 import GitHubIcon from '@mui/icons-material/GitHub'
 import FolderSpecialIcon from '@mui/icons-material/FolderSpecial'
 import FitnessCenterIcon from '@mui/icons-material/FitnessCenter'
+import ExtensionIcon from '@mui/icons-material/Extension'
 
 import { downloadCv, openExternal } from '../utils/external'
 import { BubbleGraph } from './BubbleGraph'
@@ -72,6 +73,12 @@ export const HomeBubbleGraph: React.FC<HomeBubbleGraphProps> = ({ onChangeView }
       label: 'Projects',
       icon: <FolderSpecialIcon sx={ICON_STYLE} />,
       onClick: () => onChangeView('projects'),
+    },
+    {
+      id: 'claude-skills',
+      label: 'Claude Skills',
+      icon: <ExtensionIcon sx={ICON_STYLE} />,
+      onClick: () => onChangeView('claude-skills'),
     }
   ]
 

@@ -7,4 +7,4 @@ export const PROJECT_STADIUMAP: string = 'https://stadiumap.tomerchermesh.com/'
 export const PROJECT_BALLOAN: string = 'https://balloan.tomerchermesh.com'
 export const PROJECT_TICTACTOE: string = 'https://github.com/TomerChermesh/tictactoe'
 export const PROJECT_CENTRIQ: string = 'https://github.com/TomerChermesh/cytactic-project/'
-
+export const PROJECT_CLAUDE_SKILLS: string = 'https://github.com/TomerChermesh/claude-skills'

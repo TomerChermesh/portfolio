@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { Box, Container, CssBaseline, ThemeProvider, createTheme, Theme } from '@mui/material'
 import './App.css'
 import { HomeBubbleGraph } from './components/HomeBubbleGraph'
@@ -9,10 +9,19 @@ import { InterestsBubbleGraph } from './components/InterestsBubbleGraph'
 import { ProjectsBubbleGraph } from './components/ProjectsBubbleGraph'
 import { ActivitiesView } from './views/ActivitiesView'
 import { SkillsView } from './views/SkillsView'
+import { ClaudeSkillsView } from './views/ClaudeSkillsView'
 import Footer from './components/Footer'
 import { BuyMeCoffeeButton } from './components/BuyMeCoffeeButton'
 
-export type View = | 'home' | 'experience' | 'education' | 'interests' | 'projects' | 'activities' | 'skills'
+export type View = | 'home' | 'experience' | 'education' | 'interests' | 'projects' | 'activities' | 'skills' | 'claude-skills'
+
+// Views that can be opened directly by URL, e.g. tomerchermesh.com/#claude-skills
+const LINKABLE_VIEWS: View[] = ['claude-skills']
+
+const viewFromHash = (): View => {
+    const hash = window.location.hash.slice(1) as View
+    return LINKABLE_VIEWS.includes(hash) ? hash : 'home'
+}
 
 const theme: Theme = createTheme({
     palette: {mode: 'dark', background: {default: '#020617', paper: '#020617'}},
@@ -20,7 +29,14 @@ const theme: Theme = createTheme({
 })
 
 function App() {
-    const [view, setView] = useState<View>('home')
+    const [view, setView] = useState<View>(viewFromHash)
+
+    useEffect(() => {
+        const hash = LINKABLE_VIEWS.includes(view) ? `#${view}` : ''
+        if (window.location.hash !== hash) {
+            window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}${hash}`)
+        }
+    }, [view])
 
     const goHome = () => setView('home')
 
@@ -56,6 +72,7 @@ function App() {
                                 {view === 'projects' && <ProjectsBubbleGraph/>}
                                 {view === 'activities' && <ActivitiesView/>}
                                 {view === 'skills' && <SkillsView/>}
+                                {view === 'claude-skills' && <ClaudeSkillsView/>}
                             </Box>
                         )}
                     </Container>
