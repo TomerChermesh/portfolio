@@ -5,11 +5,12 @@ import STADIUMAP_PROJECT_IMG from '../assets/images/stadiumap_logo.svg'
 import TIC_TAC_TOE_LOGO from '../assets/images/tictactoe_logo.svg'
 import CENTRIQ_LOGO from '../assets/images/centriq_logo.svg'
 import BALLOAN_LOGO from '../assets/images/balloan_logo.svg'
+import CLAUDE_SKILLS_LOGO from '../assets/images/claude_skills_logo.svg'
 
 import { openExternal } from '../utils/external'
 import { BubbleGraph } from './BubbleGraph'
 import { BubbleConfig } from '../types/bubble'
-import { PROJECT_BALLOAN, PROJECT_CENTRIQ, PROJECT_FPL_MLI, PROJECT_STADIUMAP, PROJECT_TICTACTOE } from '../constants/links'
+import { PROJECT_BALLOAN, PROJECT_CENTRIQ, PROJECT_CLAUDE_SKILLS, PROJECT_FPL_MLI, PROJECT_STADIUMAP, PROJECT_TICTACTOE } from '../constants/links'
 import FolderSpecialIcon from '@mui/icons-material/FolderSpecial'
 import { CENTER_ICON_STYLE } from '../constants/style'
 
@@ -76,6 +77,13 @@ export const ProjectsBubbleGraph: React.FC = () => {
       label: 'Balloan',
       onClick: () => openExternal(PROJECT_BALLOAN),
       preview: {url: PROJECT_BALLOAN},
+    },
+    {
+      id: 'claude-skills',
+      icon: <ProjectLogo src={CLAUDE_SKILLS_LOGO} alt='Claude Skills' fill={0.72}/>,
+      label: 'Claude Skills',
+      onClick: () => openExternal(PROJECT_CLAUDE_SKILLS),
+      preview: {url: PROJECT_CLAUDE_SKILLS, image: githubPreviewImage(PROJECT_CLAUDE_SKILLS)},
     },
   ]
 
