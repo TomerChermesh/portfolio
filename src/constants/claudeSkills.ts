@@ -17,8 +17,8 @@ export const CLAUDE_SKILLS: ClaudeSkill[] = [
         id: 'mail-polish',
         emoji: '📬',
         title: 'Mail Polish',
-        description: 'Turns a messy mailbox into a clean one: rescues real mail from spam, files the inbox into a tidy folder tree, audits existing folders and generates importable filters.',
-        highlights: ['Spam rescue', 'Inbox triage', 'Folder tree', 'Gmail filters'],
-        note: 'Never deletes without asking. Trash only, recoverable for 30 days.',
+        description: 'Turns a messy mailbox into a clean one: rescues real mail from spam, files the inbox into a tidy folder tree, offers unsubscribes from marketing, audits folders and the archive, and generates importable filters.',
+        highlights: ['Spam rescue', 'Inbox triage', 'Unsubscribe', 'Folder tree', 'Gmail filters'],
+        note: 'Never deletes or unsubscribes without asking. Trash only, recoverable for 30 days.',
     },
 ]
