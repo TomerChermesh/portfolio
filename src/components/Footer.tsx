@@ -1,18 +1,53 @@
 import React from 'react'
-import { Box, Typography } from '@mui/material'
+import { Box, Container, Link, Typography } from '@mui/material'
+import { CV_FILE_PATH, GITHUB_PROFILE, LINKEDIN_PROFILE } from '../constants/links'
+
+// Muted but still readable on the dark background (WCAG AA contrast)
+const MUTED = '#8b95a3'
+
+const FOOTER_LINKS: {label: string, href: string}[] = [
+  {label: 'LinkedIn', href: LINKEDIN_PROFILE},
+  {label: 'GitHub', href: GITHUB_PROFILE},
+  {label: 'CV', href: CV_FILE_PATH},
+]
 
 const Footer: React.FC = () => {
   return (
-    <Box
-      component='footer'
-      sx={{ py: 2, px: 2, textAlign: 'center', mt: 'auto' }}
-    >
-      <Typography variant='body2'>
-          {/* Each part stays on one line, so phones break between the two parts and not inside them */}
-          <Box component='b' sx={{ whiteSpace: 'nowrap' }}>© {new Date().getFullYear()} by Tomer Chermesh</Box>
-          {' '}
-          <Box component='span' sx={{ whiteSpace: 'nowrap' }}>// last updated: {__BUILD_DATE__}</Box>
-      </Typography>
+    <Box component='footer' sx={{ mt: 'auto', py: {xs: 2.5, sm: 3} }}>
+      <Container
+        maxWidth='lg'
+        sx={{
+          px: {xs: 2, sm: 3},
+          display: 'flex',
+          flexDirection: {xs: 'column', sm: 'row'},
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          gap: {xs: 1, sm: 2},
+        }}
+      >
+        <Typography sx={{ fontSize: 13, color: MUTED }}>
+          © {new Date().getFullYear()} Tomer Chermesh · Updated {__BUILD_DATE__}
+        </Typography>
+        <Box component='nav' aria-label='Profiles' sx={{ display: 'flex', gap: 2.5 }}>
+          {FOOTER_LINKS.map(link => (
+            <Link
+              key={link.label}
+              href={link.href}
+              target='_blank'
+              rel='noopener noreferrer'
+              underline='none'
+              sx={{
+                fontSize: 13,
+                color: MUTED,
+                transition: 'color 0.2s ease',
+                '&:hover, &:focus-visible': {color: '#e5e7eb'},
+              }}
+            >
+              {link.label}
+            </Link>
+          ))}
+        </Box>
+      </Container>
     </Box>
   )
 }

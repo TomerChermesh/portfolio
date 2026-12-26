@@ -17,6 +17,7 @@ export type View = | 'home' | 'experience' | 'education' | 'interests' | 'projec
 
 // Views that can be opened directly by URL, e.g. tomerchermesh.com/#claude-skills
 const LINKABLE_VIEWS: View[] = ['claude-skills']
+const BUBBLE_VIEWS: View[] = ['home', 'interests', 'projects']
 
 const viewFromHash = (): View => {
     const hash = window.location.hash.slice(1) as View
@@ -60,8 +61,10 @@ function App() {
                     sx={{
                         flex: 1,
                         display: 'flex',
-                        alignItems: 'center',
+                        // Bubble graphs sit in the middle of the screen. Card pages on phones start at the top, so there is no empty gap above them
+                        alignItems: {xs: BUBBLE_VIEWS.includes(view) ? 'center' : 'flex-start', sm: 'center'},
                         justifyContent: 'center',
+                        pt: {xs: BUBBLE_VIEWS.includes(view) ? 0 : 1, sm: 0},
                         pb: 3,
                     }}
                 >
