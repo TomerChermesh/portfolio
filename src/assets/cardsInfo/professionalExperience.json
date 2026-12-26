@@ -23,12 +23,12 @@
       {
         "name": "Full-Stack Developer",
         "years": "2022-2025",
-        "description": "- Designed &amp; built scalable server-side RESTful APIs using FastAPI and OOP principles\n- Engineered DB schemas and optimized data queries using PostgreSQL &amp; MongoDB\n- Developed responsive web application with React TypeScript\n- Used RTK Query for efficient Redux-based API handling across tabs\n- Integrated AWS EC2 and S3 for scalable cloud infrastructure and better file storing\n- Set up CI/CD pipelines with Git for automated integration and deployment"
+        "description": "- Designed & built scalable server-side RESTful APIs using FastAPI and OOP principles\n- Engineered DB schemas and optimized data queries using PostgreSQL & MongoDB\n- Developed a responsive web application with React TypeScript\n- Used RTK Query for efficient Redux-based API handling across tabs\n- Integrated AWS EC2 and S3 for scalable cloud infrastructure and file storage\n- Set up CI/CD pipelines with Git for automated integration and deployment"
       },
       {
         "name": "Software Developer",
         "years": "2021-2022",
-        "description": "- Built several platforms as internal development tools in Python and PyQt5 for UI\n- Solved performance and memory issues while loading large amount of data\n- Coded scripts in C for Arduino Uno boards to integrate external devices"
+        "description": "- Built several platforms as internal development tools in Python and PyQt5 for UI\n- Solved performance and memory issues while loading large amounts of data\n- Coded scripts in C for Arduino Uno boards to integrate external devices"
       }
     ],
     "link": "https://www.linkedin.com/company/tingo-medical-ltd/?originalSubdomain=il",

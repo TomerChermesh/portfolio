@@ -37,11 +37,12 @@ export const BuyMeCoffeeButton: React.FC = () => {
     <Box
       sx={{
         position: 'absolute',
-        top: -40,
-        right: {xs: 20, sm: 32},
+        top: '50%',
+        transform: 'translateY(-50%)',
+        right: {xs: 16, sm: 24},
         zIndex: 10,
         width: 28,
-        height: 26,
+        height: 28,
       }}
     >
       <Box
@@ -61,7 +62,7 @@ export const BuyMeCoffeeButton: React.FC = () => {
           flexDirection: 'row-reverse',
           alignItems: 'center',
           boxSizing: 'border-box',
-          height: 26,
+          height: 28,
           maxWidth: 28,
           overflow: 'hidden',
           borderRadius: 999,

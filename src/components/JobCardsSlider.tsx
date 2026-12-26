@@ -1,12 +1,12 @@
 import React, { useRef, useState, useCallback, RefObject } from 'react'
-import { Box, Card, CardContent, Typography } from '@mui/material'
-import type { ResponsiveStyleValue } from '@mui/system'
+import { Box, ButtonBase, Card, CardContent, Typography } from '@mui/material'
 import type { JobExperience, Role } from '../types/experience'
 
 type props = {
     title: string
     jobsCardsInfo: JobExperience[]
-    cardHeight?: ResponsiveStyleValue<string | number>
+    // Card height from the sm breakpoint up. On phones cards grow with their content and the page scrolls
+    cardHeight?: string | number
 }
 
 export const JobCardsSlider: React.FC<props> = ({title, jobsCardsInfo, cardHeight = '60vh'}) => {
@@ -29,7 +29,7 @@ export const JobCardsSlider: React.FC<props> = ({title, jobsCardsInfo, cardHeigh
     }, [])
 
     return (
-        <Box sx={{pt: 6}}>
+        <Box sx={{pt: {xs: 1, sm: 2}}}>
             <Box
                 ref={scrollRef}
                 onScroll={handleScroll}
@@ -45,7 +45,7 @@ export const JobCardsSlider: React.FC<props> = ({title, jobsCardsInfo, cardHeigh
                 <Box sx={{display: 'flex', minWidth: '100%'}}>
                     {jobsCardsInfo.map(company => (
                         <Box key={company.name}
-                             sx={{flex: '0 0 100%', scrollSnapAlign: 'start', px: {xs: 2, sm: 1}, display: 'flex', justifyContent: 'center'}}>
+                             sx={{flex: '0 0 100%', scrollSnapAlign: 'start', px: {xs: 0.5, sm: 1}, display: 'flex', justifyContent: 'center', minWidth: 0}}>
                             <Card
                                 sx={{
                                     bgcolor: '#020617',
@@ -53,7 +53,8 @@ export const JobCardsSlider: React.FC<props> = ({title, jobsCardsInfo, cardHeigh
                                     border: '1px solid rgba(148,163,184,0.5)',
                                     boxShadow: '0 18px 50px rgba(15,23,42,0.9)',
                                     width: {xs: '100%', sm: '80%', md: '65%'},
-                                    height: cardHeight,
+                                    minWidth: 0,
+                                    height: {xs: 'auto', sm: cardHeight},
                                     display: 'flex',
                                     flexDirection: 'column',
                                     overflowY: 'auto'
@@ -70,12 +71,13 @@ export const JobCardsSlider: React.FC<props> = ({title, jobsCardsInfo, cardHeigh
                                         fontSize: 12,
                                         color: '#9ca3af',
                                         bgcolor: '#020617',
+                                        flexShrink: 0,
                                     }}
                                 >
                                     <Box className='dot red'/>
                                     <Box className='dot yellow'/>
                                     <Box className='dot green'/>
-                                    <Typography sx={{ml: 1}}>~/tomerchermesh/{title}</Typography>
+                                    <Typography noWrap sx={{ml: 1, minWidth: 0}}>~/tomerchermesh/{title}</Typography>
                                 </Box>
 
                                 <CardContent
@@ -195,7 +197,7 @@ export const JobCardsSlider: React.FC<props> = ({title, jobsCardsInfo, cardHeigh
                                                 .filter((line: string): boolean => line.length > 0)
                                             : []
                                         return (
-                                            <Box sx={{
+                                            <Box key={`${role.name}-${role.years}`} sx={{
                                                 display: 'flex',
                                                 alignItems: 'center',
                                                 gap: 1,
@@ -232,19 +234,27 @@ export const JobCardsSlider: React.FC<props> = ({title, jobsCardsInfo, cardHeigh
                 </Box>
             </Box>
 
-            <Box sx={{ display: 'flex', justifyContent: 'center', gap: 1, mt: 2 }}>
+            <Box sx={{ display: 'flex', justifyContent: 'center', gap: 0.25, mt: 1 }}>
                 {jobsCardsInfo.map((_: JobExperience, index: number) => (
-                    <Box
+                    <ButtonBase
                         key={index}
                         onClick={() => scrollTo(index)}
+                        aria-label={`Show card ${index + 1} of ${jobsCardsInfo.length}`}
+                        aria-current={index === activeIndex ? 'true' : undefined}
                         sx={{
-                            width: 8,
-                            height: 8,
+                            width: 24,
+                            height: 24,
                             borderRadius: '50%',
-                            cursor: 'pointer',
-                            transition: 'all 0.2s ease',
-                            bgcolor: index === activeIndex ? '#e5e7eb' : 'rgba(148,163,184,0.6)',
-                            transform: index === activeIndex ? 'scale(1.3)' : 'scale(1)',
+                            '&::after': {
+                                content: '""',
+                                width: 8,
+                                height: 8,
+                                borderRadius: '50%',
+                                transition: 'all 0.2s ease',
+                                bgcolor: index === activeIndex ? '#e5e7eb' : 'rgba(148,163,184,0.6)',
+                                transform: index === activeIndex ? 'scale(1.3)' : 'scale(1)',
+                            },
+                            '&.Mui-focusVisible': {outline: '2px solid #60a5fa'},
                         }}
                     />
                 ))}

@@ -51,21 +51,24 @@ function App() {
                     background: 'radial-gradient(circle at top, #1f2933 0, #05070b 55%, #020308 100%)',
                 }}
             >
+                <Container component='header' maxWidth='lg' sx={{ position: 'relative', height: {xs: 52, sm: 64}, flexShrink: 0 }}>
+                    {view !== 'home' && <BackButton onClick={goHome}/>}
+                    <BuyMeCoffeeButton/>
+                </Container>
                 <Box
+                    component='main'
                     sx={{
                         flex: 1,
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'center',
-                        py: 3,
+                        pb: 3,
                     }}
                 >
                     <Container maxWidth='lg' sx={{ position: 'relative', width: '100%', px: {xs: 2, sm: 3} }}>
-                        <BuyMeCoffeeButton/>
                         {view === 'home' && (<HomeBubbleGraph onChangeView={setView}/>)}
                         {view !== 'home' && (
-                            <Box sx={{ position: 'relative'  }}>
-                                <BackButton onClick={goHome}/>
+                            <Box sx={{ position: 'relative' }}>
                                 {view === 'experience' && <ExperienceView/>}
                                 {view === 'education' && <EducationView/>}
                                 {view === 'interests' && <InterestsBubbleGraph/>}

@@ -1,5 +1,5 @@
 import React from 'react'
-import { Box } from '@mui/material'
+import { Box, Typography } from '@mui/material'
 import DescriptionIcon from '@mui/icons-material/Description'
 import WorkOutlineIcon from '@mui/icons-material/WorkOutline'
 import SchoolIcon from '@mui/icons-material/School'
@@ -83,7 +83,15 @@ export const HomeBubbleGraph: React.FC<HomeBubbleGraphProps> = ({ onChangeView }
   ]
 
   return (
-    <Box sx={{ width: '100%', display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
+    <Box sx={{ width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: {xs: 3, sm: 4} }}>
+      <Box sx={{ textAlign: 'center' }}>
+        <Typography component='h1' sx={{ fontSize: {xs: 26, sm: 32}, fontWeight: 600, color: '#e5e7eb', lineHeight: 1.2 }}>
+          Tomer Chermesh
+        </Typography>
+        <Typography sx={{ fontSize: {xs: 15, sm: 16}, color: '#9ca3af', mt: 0.5 }}>
+          Full-Stack Developer
+        </Typography>
+      </Box>
       <BubbleGraph bubbles={bubbles} toChangeCenterIcon={true}/>
     </Box>
   )
