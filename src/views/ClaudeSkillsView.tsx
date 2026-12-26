@@ -176,7 +176,7 @@ export const ClaudeSkillsView: React.FC = () => {
     const [installing, setInstalling] = useState<ClaudeSkill | null>(null)
 
     return (
-        <Box sx={{ width: '100%', pt: {xs: 3, sm: 6}, pb: {xs: 8, sm: 4} }}>
+        <Box sx={{ width: '100%', pt: {xs: 1, sm: 2}, pb: {xs: 4, sm: 4} }}>
             <Box sx={{ textAlign: 'center', mb: {xs: 3, sm: 4}, px: 2 }}>
                 <Typography variant='h5' sx={{ color: TEXT, fontWeight: 600 }}>Claude Skills</Typography>
                 <Typography sx={{ color: MUTED, fontSize: 14, mt: 1, maxWidth: 560, mx: 'auto' }}>

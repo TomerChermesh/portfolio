@@ -1,5 +1,5 @@
 import React from 'react'
-import { Box, IconButton, Typography } from '@mui/material'
+import { ButtonBase, Typography } from '@mui/material'
 import ArrowBackIosNewIcon from '@mui/icons-material/ArrowBackIosNew'
 
 type Props = {
@@ -8,27 +8,29 @@ type Props = {
 
 export const BackButton: React.FC<Props> = ({ onClick }) => {
   return (
-    <Box
+    <ButtonBase
+      onClick={onClick}
+      aria-label='Back to home'
       sx={{
         position: 'absolute',
-        top: {xs: -40, sm: -40},
-        left: {xs: 4, sm: 8},
+        top: '50%',
+        transform: 'translateY(-50%)',
+        left: {xs: 16, sm: 24},
         zIndex: 10,
-        display: 'flex',
-        alignItems: 'center',
-        gap: 0.5,
+        gap: 0.75,
+        height: 28,
+        px: 1.5,
+        color: '#e5e7eb',
         bgcolor: 'rgba(15,23,42,0.9)',
         borderRadius: 999,
         border: '1px solid rgba(148,163,184,0.6)',
-        px: 1.5,
-        py: 0.25,
+        transition: 'border-color 0.2s ease',
+        '&:hover': {borderColor: 'rgba(229,231,235,0.9)'},
+        '&.Mui-focusVisible': {outline: '2px solid #60a5fa', outlineOffset: 2},
       }}
-      onClick={onClick}
     >
-      <IconButton size='small' sx={{ color: '#e5e7eb', p: 0.25, mr: 0.25 }}>
-        <ArrowBackIosNewIcon sx={{ fontSize: 14 }} />
-      </IconButton>
-      <Typography variant='caption' sx={{ cursor: 'pointer' }}>Back</Typography>
-    </Box>
+      <ArrowBackIosNewIcon sx={{ fontSize: 12 }} />
+      <Typography variant='caption' sx={{ fontSize: 13 }}>Back</Typography>
+    </ButtonBase>
   )
 }

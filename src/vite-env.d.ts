@@ -5,3 +5,5 @@ declare module '*.svg' {
   export default content;
 }
 
+
+declare const __BUILD_DATE__: string;
