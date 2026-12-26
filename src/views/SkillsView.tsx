@@ -123,7 +123,7 @@ export const SkillsView: React.FC = () => {
         .find(logo => logo.id === activeId)
 
     return (
-        <Box sx={{ width: '100%', pb: {xs: 8, sm: 0}, pt: {xs: 0, sm: 6} }}>
+        <Box sx={{ width: '100%', pb: {xs: 4, sm: 0} }}>
             <Box
                 sx={{
                     width: '100%',
@@ -135,7 +135,7 @@ export const SkillsView: React.FC = () => {
                     maxWidth: {xs: '100%', sm: '600px', md: '900px'},
                     mx: 'auto',
                     px: {xs: 0.5, sm: 0},
-                    pt: {xs: 3, sm: 6},
+                    pt: {xs: 1, sm: 2},
                 }}
             >
                 {skills.map(category => (
