@@ -6,11 +6,15 @@ import TIC_TAC_TOE_LOGO from '../assets/images/tictactoe_logo.svg'
 import CENTRIQ_LOGO from '../assets/images/centriq_logo.svg'
 import BALLOAN_LOGO from '../assets/images/balloan_logo.svg'
 import CLAUDE_SKILLS_LOGO from '../assets/images/claude_skills_logo.svg'
+import WEIRWOOD_LOGO from '../assets/images/weirwood_logo.webp'
+import STADIUMAP_PREVIEW from '../assets/images/previews/stadiumap_preview.webp'
+import BALLOAN_PREVIEW from '../assets/images/previews/balloan_preview.webp'
+import WEIRWOOD_PREVIEW from '../assets/images/previews/weirwood_preview.webp'
 
 import { openExternal } from '../utils/external'
 import { BubbleGraph } from './BubbleGraph'
 import { BubbleConfig } from '../types/bubble'
-import { PROJECT_BALLOAN, PROJECT_CENTRIQ, PROJECT_CLAUDE_SKILLS, PROJECT_FPL_MLI, PROJECT_STADIUMAP, PROJECT_TICTACTOE } from '../constants/links'
+import { PROJECT_BALLOAN, PROJECT_CENTRIQ, PROJECT_CLAUDE_SKILLS, PROJECT_FPL_MLI, PROJECT_STADIUMAP, PROJECT_TICTACTOE, PROJECT_WEIRWOOD } from '../constants/links'
 import FolderSpecialIcon from '@mui/icons-material/FolderSpecial'
 import { CENTER_ICON_STYLE } from '../constants/style'
 
@@ -69,14 +73,21 @@ export const ProjectsBubbleGraph: React.FC = () => {
       icon: <ProjectLogo src={STADIUMAP_PROJECT_IMG} alt='Stadiumap' fill={0.58}/>,
       label: 'Stadiumap',
       onClick: () => openExternal(PROJECT_STADIUMAP),
-      preview: {url: PROJECT_STADIUMAP},
+      preview: {url: PROJECT_STADIUMAP, image: STADIUMAP_PREVIEW},
     },
     {
       id: 'balloan',
       icon: <ProjectLogo src={BALLOAN_LOGO} alt='Balloan' fill={0.54}/>,
       label: 'Balloan',
       onClick: () => openExternal(PROJECT_BALLOAN),
-      preview: {url: PROJECT_BALLOAN},
+      preview: {url: PROJECT_BALLOAN, image: BALLOAN_PREVIEW},
+    },
+    {
+      id: 'weirwood',
+      icon: <ProjectLogo src={WEIRWOOD_LOGO} alt='Weirwood' fill={0.62}/>,
+      label: 'Weirwood',
+      onClick: () => openExternal(PROJECT_WEIRWOOD),
+      preview: {url: PROJECT_WEIRWOOD, image: WEIRWOOD_PREVIEW},
     },
     {
       id: 'claude-skills',
