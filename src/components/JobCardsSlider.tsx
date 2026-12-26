@@ -51,13 +51,15 @@ export const JobCardsSlider: React.FC<props> = ({title, jobsCardsInfo, cardHeigh
                                     bgcolor: '#020617',
                                     borderRadius: 3,
                                     border: '1px solid rgba(148,163,184,0.5)',
-                                    boxShadow: '0 18px 50px rgba(15,23,42,0.9)',
+                                    // No shadow: the slider clips it at its edges, which showed as a grey box behind the card on phones
+                                    boxShadow: 'none',
                                     width: {xs: '100%', sm: '80%', md: '65%'},
                                     minWidth: 0,
                                     height: {xs: 'auto', sm: cardHeight},
-                                    display: 'flex',
+                                    // Phones: plain block that grows with its content. From sm up: fixed height that scrolls inside
+                                    display: {xs: 'block', sm: 'flex'},
                                     flexDirection: 'column',
-                                    overflowY: 'auto'
+                                    overflowY: {xs: 'visible', sm: 'auto'}
                                 }}
                             >
                                 <Box
@@ -85,8 +87,9 @@ export const JobCardsSlider: React.FC<props> = ({title, jobsCardsInfo, cardHeigh
                                         fontFamily:
                                             'SF Mono, ui-monospace, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace',
                                         fontSize: 16,
-                                        pb: 0,
-                                        '&:last-child': { pb: 0 },
+                                        // Room under the last line so it never sits on the card border
+                                        pb: 3,
+                                        '&:last-child': { pb: 3 },
                                     }}
                                 >
                                     <Box
