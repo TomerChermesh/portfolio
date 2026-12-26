@@ -29,12 +29,14 @@ export const HomeBubbleGraph: React.FC<HomeBubbleGraphProps> = ({ onChangeView }
     {
       id: 'linkedin',
       label: 'LinkedIn Profile',
+      shortLabel: 'LinkedIn',
       icon: <LinkedInIcon sx={ICON_STYLE} />,
       onClick: () => openExternal(LINKEDIN_PROFILE)
     },
     {
       id: 'github',
       label: 'GitHub Profile',
+      shortLabel: 'GitHub',
       icon: <GitHubIcon sx={ICON_STYLE} />,
       onClick: () => openExternal(GITHUB_PROFILE)
     },
@@ -59,12 +61,14 @@ export const HomeBubbleGraph: React.FC<HomeBubbleGraphProps> = ({ onChangeView }
     {
       id: 'activities',
       label: 'Additional Activities',
+      shortLabel: 'Activities',
       icon: <AutoAwesomeIcon sx={ICON_STYLE} />,
       onClick: () => onChangeView('activities')
     },
     {
       id: 'experience',
       label: 'Professional Experience',
+      shortLabel: 'Experience',
       icon: <WorkOutlineIcon sx={ICON_STYLE} />,
       onClick: () => onChangeView('experience'),
     },
@@ -83,7 +87,7 @@ export const HomeBubbleGraph: React.FC<HomeBubbleGraphProps> = ({ onChangeView }
   ]
 
   return (
-    <Box sx={{ width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: {xs: 3, sm: 4} }}>
+    <Box sx={{ width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: {xs: 7, sm: 8} }}>
       <Box sx={{ textAlign: 'center' }}>
         <Typography component='h1' sx={{ fontSize: {xs: 26, sm: 32}, fontWeight: 600, color: '#e5e7eb', lineHeight: 1.2 }}>
           Tomer Chermesh

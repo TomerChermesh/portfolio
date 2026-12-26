@@ -1,4 +1,4 @@
-import React, {useState} from 'react'
+import React, {useEffect, useRef, useState} from 'react'
 import { Box, ButtonBase, Typography, Avatar } from '@mui/material'
 import { BubbleConfig, BubbleGraphProps } from '../types/bubble'
 import { BUBBLE_RADIUS } from '../constants/bubbles'
@@ -7,21 +7,79 @@ import { CENTER_ICON_STYLE } from '../constants/style'
 import { BubblePreview } from './BubblePreview'
 
 
-export const BubbleGraph: React.FC<BubbleGraphProps> = ({bubbles, toChangeCenterIcon, initialCenterIcon}) => {
+// How long a finger has to stay on a bubble before its preview opens (touch screens only)
+const LONG_PRESS_MS: number = 450
+// A finger that moves more than this is scrolling, not pressing
+const LONG_PRESS_MOVE_TOLERANCE_PX: number = 10
+
+export const BubbleGraph: React.FC<BubbleGraphProps> = ({bubbles, toChangeCenterIcon, initialCenterIcon, touchHint}) => {
     const [centerIcon, setCenterIcon] = useState<React.ReactNode | null>(initialCenterIcon ?? null)
     const [hoveredId, setHoveredId] = useState<string | null>(null)
     const [tappedId, setTappedId] = useState<string | null>(null)
     const [mountedPreviewIds, setMountedPreviewIds] = useState<string[]>([])
 
+    const longPressTimer = useRef<number | null>(null)
+    const pressStart = useRef<{x: number, y: number} | null>(null)
+    // Set when a long press opened a preview, so the click that follows the finger lifting doesn't open the link
+    const suppressNextClick = useRef<boolean>(false)
+
     const canHover = (): boolean => window.matchMedia('(hover: hover)').matches
+
+    const mountPreview = (bubble: BubbleConfig): void => {
+        if (bubble.preview && !mountedPreviewIds.includes(bubble.id)) setMountedPreviewIds(ids => [...ids, bubble.id])
+    }
+
+    const cancelLongPress = (): void => {
+        if (longPressTimer.current !== null) window.clearTimeout(longPressTimer.current)
+        longPressTimer.current = null
+        pressStart.current = null
+    }
+
+    // Touch screens have no hover, so press and hold on a bubble with a preview opens it.
+    // It stays open after the finger lifts, until the next touch anywhere on the page
+    const handleTouchStart = (bubble: BubbleConfig, event: React.TouchEvent): void => {
+        if (!bubble.preview) return
+        const touch = event.touches[0]
+        pressStart.current = {x: touch.clientX, y: touch.clientY}
+        mountPreview(bubble)
+        longPressTimer.current = window.setTimeout(() => {
+            suppressNextClick.current = true
+            setHoveredId(bubble.id)
+            longPressTimer.current = null
+        }, LONG_PRESS_MS)
+    }
+
+    const handleTouchMove = (event: React.TouchEvent): void => {
+        if (!pressStart.current) return
+        const touch = event.touches[0]
+        const moved: number = Math.hypot(touch.clientX - pressStart.current.x, touch.clientY - pressStart.current.y)
+        if (moved > LONG_PRESS_MOVE_TOLERANCE_PX) cancelLongPress()
+    }
+
+    // Close a preview opened by long press on the next touch, wherever it lands
+    useEffect(() => {
+        if (hoveredId === null || canHover()) return
+        const close = (): void => setHoveredId(null)
+        const id: number = window.setTimeout(() => document.addEventListener('touchstart', close, {once: true}), 0)
+        return () => {
+            window.clearTimeout(id)
+            document.removeEventListener('touchstart', close)
+        }
+    }, [hoveredId])
+
+    useEffect(() => cancelLongPress, [])
 
     const handleBubbleEnter = (bubble: BubbleConfig): void => {
         if (!canHover()) return
         setHoveredId(bubble.id)
-        if (bubble.preview && !mountedPreviewIds.includes(bubble.id)) setMountedPreviewIds([...mountedPreviewIds, bubble.id])
+        mountPreview(bubble)
     }
 
     const handleBubbleClick = (bubble: BubbleConfig): void => {
+        if (suppressNextClick.current) {
+            suppressNextClick.current = false
+            return
+        }
         if (toChangeCenterIcon) setCenterIcon(bubble.icon)
         // On touch screens there is no hover, so a tap shows the bubble's name in the center
         if (!canHover()) setTappedId(bubble.id)
@@ -32,6 +90,7 @@ export const BubbleGraph: React.FC<BubbleGraphProps> = ({bubbles, toChangeCenter
     const labelled: BubbleConfig | undefined = bubbles.find(b => b.id === (hoveredId ?? tappedId))
 
     return (
+        <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
         <Box className='bubble-graph'>
             <Box className='center-wrapper'>
                 <Box className='center-circle'>
@@ -73,7 +132,14 @@ export const BubbleGraph: React.FC<BubbleGraphProps> = ({bubbles, toChangeCenter
                         className='orbit-bubble-wrapper'
                         style={{left: `${left}%`, top: `${top}%`}}
                         onMouseEnter={(): void => handleBubbleEnter(bubble)}
-                        onMouseLeave={(): void => setHoveredId(null)}
+                        // Phones send a fake mouseleave after a touch, which would close a preview opened by long press
+                        onMouseLeave={(): void => { if (canHover()) setHoveredId(null) }}
+                        onTouchStart={(event): void => handleTouchStart(bubble, event)}
+                        onTouchMove={handleTouchMove}
+                        onTouchEnd={cancelLongPress}
+                        onTouchCancel={cancelLongPress}
+                        // Stop the phone's own long-press menu (save image, copy link) from opening over the preview
+                        onContextMenu={(event): void => { if (bubble.preview) event.preventDefault() }}
                     >
                         <ButtonBase
                             className='orbit-bubble'
@@ -85,6 +151,10 @@ export const BubbleGraph: React.FC<BubbleGraphProps> = ({bubbles, toChangeCenter
                                 <Box className='orbit-icon'>{bubble.icon}</Box>
                             </Box>
                         </ButtonBase>
+                        {/* Touch screens have no hover, so each bubble shows its name underneath (hidden by CSS where hover works) */}
+                        <Typography component='span' aria-hidden className='orbit-label'>
+                            {bubble.shortLabel ?? bubble.label}
+                        </Typography>
                     </Box>
                 )
             })}
@@ -94,6 +164,8 @@ export const BubbleGraph: React.FC<BubbleGraphProps> = ({bubbles, toChangeCenter
                 .map((bubble: BubbleConfig) => (
                     <BubblePreview key={bubble.id} preview={bubble.preview!} visible={hoveredId === bubble.id}/>
                 ))}
+        </Box>
+        {touchHint && <Typography className='touch-hint'>{touchHint}</Typography>}
         </Box>
     )
 }
