@@ -11,7 +11,7 @@ export type BubbleConfig = {
 
 export type BubblePreview = {
   url: string
-  // Static image for sites that refuse to be embedded in an iframe (e.g. GitHub)
+  // Static image for sites that refuse to be embedded in an iframe (GitHub, or our own apps that send frame-ancestors 'none')
   image?: string
 }
 
