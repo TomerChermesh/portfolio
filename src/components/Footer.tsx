@@ -1,5 +1,6 @@
 import React from 'react'
 import { Box, Container, Link, Typography } from '@mui/material'
+import { FONT_MONO } from '../constants/style'
 import { CV_FILE_PATH, GITHUB_PROFILE, LINKEDIN_PROFILE } from '../constants/links'
 
 // Muted but still readable on the dark background (WCAG AA contrast)
@@ -25,7 +26,7 @@ const Footer: React.FC = () => {
           gap: {xs: 1, sm: 2},
         }}
       >
-        <Typography sx={{ fontSize: 13, color: MUTED }}>
+        <Typography sx={{ fontSize: 12, color: MUTED, fontFamily: FONT_MONO }}>
           © {new Date().getFullYear()} Tomer Chermesh · Updated {__BUILD_DATE__}
         </Typography>
         <Box component='nav' aria-label='Profiles' sx={{ display: 'flex', gap: 2.5 }}>
@@ -37,8 +38,9 @@ const Footer: React.FC = () => {
               rel='noopener noreferrer'
               underline='none'
               sx={{
-                fontSize: 13,
+                fontSize: 12,
                 color: MUTED,
+                fontFamily: FONT_MONO,
                 transition: 'color 0.2s ease',
                 '&:hover, &:focus-visible': {color: '#e5e7eb'},
               }}

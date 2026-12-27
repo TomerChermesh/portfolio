@@ -15,7 +15,7 @@ import { downloadCv, openExternal } from '../utils/external'
 import { BubbleGraph } from './BubbleGraph'
 import { BubbleConfig, HomeBubbleGraphProps } from '../types/bubble'
 import { CV_FILE_PATH, GITHUB_PROFILE, LINKEDIN_PROFILE } from '../constants/links'
-import { ICON_STYLE } from '../constants/style'
+import { FONT_MONO, ICON_STYLE } from '../constants/style'
 
 
 export const HomeBubbleGraph: React.FC<HomeBubbleGraphProps> = ({ onChangeView }) => {
@@ -85,10 +85,10 @@ export const HomeBubbleGraph: React.FC<HomeBubbleGraphProps> = ({ onChangeView }
   return (
     <Box sx={{ width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: {xs: 7, sm: 8} }}>
       <Box sx={{ textAlign: 'center' }}>
-        <Typography component='h1' sx={{ fontSize: {xs: 26, sm: 32}, fontWeight: 600, color: '#e5e7eb', lineHeight: 1.2 }}>
+        <Typography component='h1' sx={{ fontSize: {xs: 28, sm: 34}, fontWeight: 600, letterSpacing: '-0.01em', color: '#e5e7eb', lineHeight: 1.15 }}>
           Tomer Chermesh
         </Typography>
-        <Typography sx={{ fontSize: {xs: 15, sm: 16}, color: '#9ca3af', mt: 0.5 }}>
+        <Typography sx={{ fontFamily: FONT_MONO, fontSize: {xs: 14, sm: 15}, color: '#9ca3af', mt: 0.75 }}>
           Full-Stack Developer
         </Typography>
       </Box>

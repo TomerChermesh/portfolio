@@ -1,3 +1,4 @@
+import { FONT_MONO, FONT_SANS } from '../constants/style'
 import React, { useState } from 'react'
 import { Box, Typography } from '@mui/material'
 import { SkillCard } from '../components/SkillsCard'
@@ -168,7 +169,7 @@ export const SkillsView: React.FC = () => {
                         variant='h6'
                         sx={{
                             color: '#e5e7eb',
-                            fontFamily: ['system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'sans-serif'].join(','),
+                            fontFamily: FONT_SANS,
                             px: 2.5,
                             py: 0.5,
                             borderRadius: 999,
@@ -179,7 +180,7 @@ export const SkillsView: React.FC = () => {
                         {activeSkill.label}
                     </Typography>
                 ) : touch && (
-                    <Typography sx={{ color: '#9ca3af', fontSize: 13 }}>Tap an icon to see its name</Typography>
+                    <Typography sx={{ color: '#9ca3af', fontSize: 13, fontFamily: FONT_MONO }}>Tap an icon to see its name</Typography>
                 )}
             </Box>
         </Box>

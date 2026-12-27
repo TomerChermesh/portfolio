@@ -11,6 +11,7 @@ import { ActivitiesView } from './views/ActivitiesView'
 import { SkillsView } from './views/SkillsView'
 import { ClaudeSkillsView } from './views/ClaudeSkillsView'
 import Footer from './components/Footer'
+import { FONT_SANS } from './constants/style'
 import { BuyMeCoffeeButton } from './components/BuyMeCoffeeButton'
 
 export type View = | 'home' | 'experience' | 'education' | 'interests' | 'projects' | 'activities' | 'skills' | 'claude-skills'
@@ -26,7 +27,7 @@ const viewFromHash = (): View => {
 
 const theme: Theme = createTheme({
     palette: {mode: 'dark', background: {default: '#020617', paper: '#020617'}},
-    typography: {fontFamily: ['system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'sans-serif'].join(',')},
+    typography: {fontFamily: FONT_SANS},
 })
 
 function App() {
