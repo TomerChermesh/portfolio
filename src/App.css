@@ -113,6 +113,43 @@ body {
   }
 }
 
+.orbit-label.MuiTypography-root,
+.touch-hint.MuiTypography-root {
+  display: none;
+}
+
+/* Touch screens: no hover, so show each bubble's name under it, and how to open previews */
+@media (hover: none) {
+  .orbit-label.MuiTypography-root {
+    display: block;
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    margin-top: 4px;
+    font-size: 11px;
+    line-height: 1.2;
+    color: #cbd5e1;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+
+  .touch-hint.MuiTypography-root {
+    display: block;
+    margin-top: 48px;
+    font-size: 13px;
+    color: #8b95a3;
+    text-align: center;
+  }
+
+  /* Long press opens a preview, not the phone's text selection or save-image menu */
+  .orbit-bubble-wrapper {
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+}
+
 .orbit-bubble:hover .orbit-inner {
   transform: scale(1.15);
   box-shadow: 0 0 26px rgba(59, 130, 246, 0.75);

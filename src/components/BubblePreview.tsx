@@ -34,9 +34,6 @@ export const BubblePreview: React.FC<Props> = ({ preview, visible }) => {
         opacity: visible ? 1 : 0,
         transform: `translate(-50%, -50%) scale(${visible ? 1 : 0.92})`,
         transition: 'opacity 0.2s ease-out, transform 0.2s ease-out',
-        '@media (max-width: 600px)': {
-          transform: `translate(-50%, -50%) scale(${visible ? 0.75 : 0.69})`,
-        },
       }}
     >
       <Box
