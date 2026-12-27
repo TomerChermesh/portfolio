@@ -6,7 +6,7 @@ import { ExperienceView } from './views/ExperienceView'
 import { EducationView } from './views/EducationView'
 import { BackButton } from './components/BackButton'
 import { InterestsBubbleGraph } from './components/InterestsBubbleGraph'
-import { ProjectsBubbleGraph } from './components/ProjectsBubbleGraph'
+import { ProjectsView } from './views/ProjectsView'
 import { ActivitiesView } from './views/ActivitiesView'
 import { SkillsView } from './views/SkillsView'
 import { ClaudeSkillsView } from './views/ClaudeSkillsView'
@@ -17,8 +17,8 @@ import { BuyMeCoffeeButton } from './components/BuyMeCoffeeButton'
 export type View = | 'home' | 'experience' | 'education' | 'interests' | 'projects' | 'activities' | 'skills' | 'claude-skills'
 
 // Views that can be opened directly by URL, e.g. tomerchermesh.com/#claude-skills
-const LINKABLE_VIEWS: View[] = ['claude-skills']
-const BUBBLE_VIEWS: View[] = ['home', 'interests', 'projects']
+const LINKABLE_VIEWS: View[] = ['claude-skills', 'projects']
+const BUBBLE_VIEWS: View[] = ['home', 'interests']
 
 const viewFromHash = (): View => {
     const hash = window.location.hash.slice(1) as View
@@ -76,7 +76,7 @@ function App() {
                                 {view === 'experience' && <ExperienceView/>}
                                 {view === 'education' && <EducationView/>}
                                 {view === 'interests' && <InterestsBubbleGraph/>}
-                                {view === 'projects' && <ProjectsBubbleGraph/>}
+                                {view === 'projects' && <ProjectsView/>}
                                 {view === 'activities' && <ActivitiesView/>}
                                 {view === 'skills' && <SkillsView/>}
                                 {view === 'claude-skills' && <ClaudeSkillsView/>}
