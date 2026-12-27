@@ -1,3 +1,4 @@
+import { FONT_MONO } from '../constants/style'
 import React, { useRef, useState, useCallback, RefObject } from 'react'
 import { Box, ButtonBase, Card, CardContent, Typography } from '@mui/material'
 import type { JobExperience, Role } from '../types/experience'
@@ -79,13 +80,12 @@ export const JobCardsSlider: React.FC<props> = ({title, jobsCardsInfo, cardHeigh
                                     <Box className='dot red'/>
                                     <Box className='dot yellow'/>
                                     <Box className='dot green'/>
-                                    <Typography noWrap sx={{ml: 1, minWidth: 0}}>~/tomerchermesh/{title}</Typography>
+                                    <Typography noWrap sx={{ml: 1, minWidth: 0, fontFamily: FONT_MONO, fontSize: 15}}>~/tomerchermesh/{title}</Typography>
                                 </Box>
 
                                 <CardContent
                                     sx={{
-                                        fontFamily:
-                                            'SF Mono, ui-monospace, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace',
+                                        fontFamily: FONT_MONO,
                                         fontSize: 16,
                                         // Room under the last line so it never sits on the card border
                                         pb: 3,
@@ -214,7 +214,7 @@ export const JobCardsSlider: React.FC<props> = ({title, jobsCardsInfo, cardHeigh
                                                     {role.name}
                                                 </Typography>
 
-                                                <Typography sx={{ fontSize: 12, color: '#9ca3af' }}>
+                                                <Typography sx={{ fontSize: 12, color: '#9ca3af', fontFamily: FONT_MONO }}>
                                                     {role.years}
                                                 </Typography>
 

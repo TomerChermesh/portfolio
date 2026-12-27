@@ -1,3 +1,4 @@
+import { FONT_MONO } from '../constants/style'
 import React, { useState } from 'react'
 import {
     Box,
@@ -56,7 +57,7 @@ const CopyLine: React.FC<{text: string}> = ({ text }) => {
                 my: 1,
             }}
         >
-            <Typography component='code' sx={{ flex: 1, fontFamily: 'ui-monospace, Menlo, monospace', fontSize: 13, color: TEXT, overflowX: 'auto', whiteSpace: 'nowrap' }}>
+            <Typography component='code' sx={{ flex: 1, fontFamily: FONT_MONO, fontSize: 13, color: TEXT, overflowX: 'auto', whiteSpace: 'nowrap' }}>
                 {text}
             </Typography>
             <IconButton size='small' onClick={copy} aria-label='Copy' sx={{ color: copied ? '#4ade80' : MUTED }}>
@@ -126,7 +127,7 @@ const SkillCard: React.FC<{skill: ClaudeSkill, onInstall: () => void}> = ({ skil
                 </Box>
                 <Box sx={{ flex: 1 }}>
                     <Typography sx={{ color: TEXT, fontWeight: 600, fontSize: 17 }}>{skill.title}</Typography>
-                    <Typography sx={{ color: MUTED, fontSize: 12, fontFamily: 'ui-monospace, Menlo, monospace' }}>{skill.id}</Typography>
+                    <Typography sx={{ color: MUTED, fontSize: 12, fontFamily: FONT_MONO }}>{skill.id}</Typography>
                 </Box>
                 <IconButton
                     component='a'
