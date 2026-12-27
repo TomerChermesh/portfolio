@@ -2,3 +2,7 @@
   X-Frame-Options: SAMEORIGIN
   Content-Security-Policy: frame-ancestors 'self'
   Strict-Transport-Security: max-age=31536000
+
+# Share image: cache for a day so a new version shows up in previews soon after it's replaced
+/og-image.jpg
+  Cache-Control: public, max-age=86400
