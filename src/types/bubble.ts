@@ -5,8 +5,6 @@ export type BubbleConfig = {
   id: string
   icon: React.ReactNode
   label?: string
-  // Shorter name for the label shown under the bubble on touch screens, when label is too long to fit
-  shortLabel?: string
   onClick?: () => void
   preview?: BubblePreview
 }
@@ -21,7 +19,7 @@ export type BubbleGraphProps = {
   bubbles: BubbleConfig[]
   toChangeCenterIcon: boolean
   initialCenterIcon?: React.ReactNode
-  // Shown under the graph on touch screens, e.g. how to open a preview
+  // Shown under the graph on touch screens, e.g. that a first tap previews and a second tap opens
   touchHint?: string
 }
 

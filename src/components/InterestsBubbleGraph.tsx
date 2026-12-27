@@ -40,7 +40,6 @@ export const InterestsBubbleGraph: React.FC = () => {
     {
       id: 'stockMarket',
       label: 'Stock Market',
-      shortLabel: 'Stocks',
       icon: <CandlestickChartIcon sx={ICON_STYLE} />
     },
     {
@@ -56,7 +55,6 @@ export const InterestsBubbleGraph: React.FC = () => {
     {
       id: 'familyNFriends',
       label: 'Family & Friends',
-      shortLabel: 'Family',
       icon: <Diversity1Icon sx={ICON_STYLE} />
     }
   ]

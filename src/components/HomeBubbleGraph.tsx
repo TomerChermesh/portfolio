@@ -29,14 +29,12 @@ export const HomeBubbleGraph: React.FC<HomeBubbleGraphProps> = ({ onChangeView }
     {
       id: 'linkedin',
       label: 'LinkedIn Profile',
-      shortLabel: 'LinkedIn',
       icon: <LinkedInIcon sx={ICON_STYLE} />,
       onClick: () => openExternal(LINKEDIN_PROFILE)
     },
     {
       id: 'github',
       label: 'GitHub Profile',
-      shortLabel: 'GitHub',
       icon: <GitHubIcon sx={ICON_STYLE} />,
       onClick: () => openExternal(GITHUB_PROFILE)
     },
@@ -61,14 +59,12 @@ export const HomeBubbleGraph: React.FC<HomeBubbleGraphProps> = ({ onChangeView }
     {
       id: 'activities',
       label: 'Additional Activities',
-      shortLabel: 'Activities',
       icon: <AutoAwesomeIcon sx={ICON_STYLE} />,
       onClick: () => onChangeView('activities')
     },
     {
       id: 'experience',
       label: 'Professional Experience',
-      shortLabel: 'Experience',
       icon: <WorkOutlineIcon sx={ICON_STYLE} />,
       onClick: () => onChangeView('experience'),
     },
