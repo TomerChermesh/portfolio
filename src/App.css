@@ -113,44 +113,33 @@ body {
   }
 }
 
-.orbit-label.MuiTypography-root,
 .touch-hint.MuiTypography-root {
   display: none;
 }
 
-/* Touch screens: no hover, so show each bubble's name under it, and how to open previews */
+/* Touch screens: say how the two taps work under graphs that use it (e.g. project previews) */
 @media (hover: none) {
-  .orbit-label.MuiTypography-root {
-    display: block;
-    position: absolute;
-    top: 100%;
-    left: 50%;
-    transform: translateX(-50%);
-    margin-top: 4px;
-    font-size: 11px;
-    line-height: 1.2;
-    color: #cbd5e1;
-    white-space: nowrap;
-    pointer-events: none;
-  }
-
   .touch-hint.MuiTypography-root {
     display: block;
-    margin-top: 48px;
+    margin-top: 40px;
     font-size: 13px;
     color: #8b95a3;
     text-align: center;
   }
+}
 
-  /* Long press opens a preview, not the phone's text selection or save-image menu */
-  .orbit-bubble-wrapper {
-    -webkit-touch-callout: none;
-    -webkit-user-select: none;
-    user-select: none;
+/* Hover only on devices that really hover, so a tap doesn't leave a stuck highlight on phones.
+   On touch screens the bubble picked by the first tap gets the same highlight */
+@media (hover: hover) {
+  .orbit-bubble:hover .orbit-inner {
+    transform: scale(1.15);
+    box-shadow: 0 0 26px rgba(59, 130, 246, 0.75);
+    border-color: rgba(129, 140, 248, 0.95);
+    background: radial-gradient(circle at top, #111827, #020617);
   }
 }
 
-.orbit-bubble:hover .orbit-inner {
+.orbit-bubble.is-selected .orbit-inner {
   transform: scale(1.15);
   box-shadow: 0 0 26px rgba(59, 130, 246, 0.75);
   border-color: rgba(129, 140, 248, 0.95);
@@ -199,6 +188,13 @@ body {
 .center-label-icon img {
   width: 24px !important;
   height: 24px !important;
+}
+
+.center-label-hint.MuiTypography-root {
+  margin-top: 4px;
+  font-size: 10px;
+  line-height: 1.2;
+  color: #93c5fd;
 }
 
 .center-label-text.MuiTypography-root {

@@ -58,7 +58,6 @@ export const ProjectsBubbleGraph: React.FC = () => {
       id: 'tictactoe',
       icon: <ProjectLogo src={TIC_TAC_TOE_LOGO} alt='TicTacToe Project' fill={0.53}/>,
       label: 'TicTacToe Project',
-      shortLabel: 'TicTacToe',
       onClick: () => openExternal(PROJECT_TICTACTOE),
       preview: {url: PROJECT_TICTACTOE, image: githubPreviewImage(PROJECT_TICTACTOE)},
     },
@@ -66,7 +65,6 @@ export const ProjectsBubbleGraph: React.FC = () => {
       id: 'centriq',
       icon: <ProjectLogo src={CENTRIQ_LOGO} alt='Centriq Project' fill={0.5}/>,
       label: 'Centriq Project',
-      shortLabel: 'Centriq',
       onClick: () => openExternal(PROJECT_CENTRIQ),
       preview: {url: PROJECT_CENTRIQ, image: githubPreviewImage(PROJECT_CENTRIQ)},
     },
@@ -102,7 +100,7 @@ export const ProjectsBubbleGraph: React.FC = () => {
 
   return (
     <Box sx={{ width: '100%', display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
-      <BubbleGraph bubbles={bubbles} touchHint='Press and hold a project to preview it' toChangeCenterIcon={false} initialCenterIcon={<FolderSpecialIcon sx={CENTER_ICON_STYLE}/>} />
+      <BubbleGraph bubbles={bubbles} touchHint='Tap a project to preview it, tap again to open' toChangeCenterIcon={false} initialCenterIcon={<FolderSpecialIcon sx={CENTER_ICON_STYLE}/>} />
     </Box>
   )
 }
