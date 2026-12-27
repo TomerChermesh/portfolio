@@ -7,14 +7,16 @@ import CENTRIQ_LOGO from '../assets/images/centriq_logo.svg'
 import BALLOAN_LOGO from '../assets/images/balloan_logo.svg'
 import CLAUDE_SKILLS_LOGO from '../assets/images/claude_skills_logo.svg'
 import WEIRWOOD_LOGO from '../assets/images/weirwood_logo.webp'
+import ONION_LOGO from '../assets/images/onion_logo.svg'
 import STADIUMAP_PREVIEW from '../assets/images/previews/stadiumap_preview.webp'
 import BALLOAN_PREVIEW from '../assets/images/previews/balloan_preview.webp'
 import WEIRWOOD_PREVIEW from '../assets/images/previews/weirwood_preview.webp'
+import ONION_PREVIEW from '../assets/images/previews/onion_preview.webp'
 
 import { openExternal } from '../utils/external'
 import { BubbleGraph } from './BubbleGraph'
 import { BubbleConfig } from '../types/bubble'
-import { PROJECT_BALLOAN, PROJECT_CENTRIQ, PROJECT_CLAUDE_SKILLS, PROJECT_FPL_MLI, PROJECT_STADIUMAP, PROJECT_TICTACTOE, PROJECT_WEIRWOOD } from '../constants/links'
+import { PROJECT_BALLOAN, PROJECT_CENTRIQ, PROJECT_CLAUDE_SKILLS, PROJECT_FPL_MLI, PROJECT_ONION, PROJECT_STADIUMAP, PROJECT_TICTACTOE, PROJECT_WEIRWOOD } from '../constants/links'
 import FolderSpecialIcon from '@mui/icons-material/FolderSpecial'
 import { CENTER_ICON_STYLE } from '../constants/style'
 
@@ -88,6 +90,13 @@ export const ProjectsBubbleGraph: React.FC = () => {
       label: 'Weirwood',
       onClick: () => openExternal(PROJECT_WEIRWOOD),
       preview: {url: PROJECT_WEIRWOOD, image: WEIRWOOD_PREVIEW},
+    },
+    {
+      id: 'onion',
+      icon: <ProjectLogo src={ONION_LOGO} alt='Onion' fill={0.6}/>,
+      label: 'Onion',
+      onClick: () => openExternal(PROJECT_ONION),
+      preview: {url: PROJECT_ONION, image: ONION_PREVIEW},
     },
     {
       id: 'claude-skills',
