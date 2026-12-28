@@ -1,5 +1,8 @@
 # portfolio
-My Portfolio
+
+My portfolio site: projects, Claude skills, toolbox and CV.
+
+**[→ tomerchermesh.com](https://tomerchermesh.com)**
 
 ## License
 
