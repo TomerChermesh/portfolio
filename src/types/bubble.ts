@@ -21,6 +21,8 @@ export type BubbleGraphProps = {
   initialCenterIcon?: React.ReactNode
   // Shown under the graph on touch screens, e.g. that a first tap previews and a second tap opens
   touchHint?: string
+  // Show each bubble's name under it, so nothing has to be hovered or tapped to be found. A tap then opens straight away
+  showLabels?: boolean
 }
 
 export type HomeBubbleGraphProps = {
