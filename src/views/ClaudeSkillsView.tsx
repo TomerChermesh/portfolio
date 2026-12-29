@@ -73,7 +73,9 @@ const InstallDialog: React.FC<{skill: ClaudeSkill | null, onClose: () => void}> 
         onClose={onClose}
         maxWidth='sm'
         fullWidth
-        PaperProps={{ sx: { bgcolor: '#020617', border: BORDER, borderRadius: 3, backgroundImage: 'none' } }}
+        slotProps={{
+            paper: { sx: { bgcolor: '#020617', border: BORDER, borderRadius: 3, backgroundImage: 'none' } }
+        }}
     >
         <DialogTitle sx={{ color: TEXT, pb: 0.5 }}>Install {skill?.title}</DialogTitle>
         <DialogContent>

@@ -1,7 +1,7 @@
 import React from 'react'
 import { Box, Button, Link, Typography } from '@mui/material'
 import DescriptionIcon from '@mui/icons-material/Description'
-import WorkOutlineIcon from '@mui/icons-material/WorkOutline'
+import WorkOutlineIcon from './icons/WorkOutlineIcon'
 import SchoolIcon from '@mui/icons-material/School'
 import InterestsIcon from '@mui/icons-material/Interests'
 import AutoAwesomeIcon from '@mui/icons-material/AutoAwesome'
