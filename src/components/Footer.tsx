@@ -1,6 +1,7 @@
-import React from 'react'
+import React, { useState } from 'react'
 import { Box, Container, Link, Typography } from '@mui/material'
 import { FONT_MONO } from '../constants/style'
+import { FeedbackDialog } from './FeedbackDialog'
 import { CV_FILE_PATH, GITHUB_PROFILE, LINKEDIN_PROFILE } from '../constants/links'
 
 // Muted but still readable on the dark background (WCAG AA contrast)
@@ -12,7 +13,16 @@ const FOOTER_LINKS: {label: string, href: string}[] = [
   {label: 'CV', href: CV_FILE_PATH},
 ]
 
+const LINK_SX = {
+  fontSize: 12,
+  color: MUTED,
+  fontFamily: FONT_MONO,
+  transition: 'color 0.2s ease',
+  '&:hover, &:focus-visible': {color: '#e5e7eb'},
+}
+
 const Footer: React.FC = () => {
+  const [feedbackOpen, setFeedbackOpen] = useState<boolean>(false)
   return (
     <Box component='footer' sx={{ mt: 'auto', py: {xs: 2.5, sm: 3} }}>
       <Container
@@ -37,18 +47,16 @@ const Footer: React.FC = () => {
               target='_blank'
               rel='noopener noreferrer'
               underline='none'
-              sx={{
-                fontSize: 12,
-                color: MUTED,
-                fontFamily: FONT_MONO,
-                transition: 'color 0.2s ease',
-                '&:hover, &:focus-visible': {color: '#e5e7eb'},
-              }}
+              sx={LINK_SX}
             >
               {link.label}
             </Link>
           ))}
+          <Link component='button' type='button' underline='none' onClick={() => setFeedbackOpen(true)} sx={{...LINK_SX, border: 0, bgcolor: 'transparent', p: 0, cursor: 'pointer'}}>
+            Feedback
+          </Link>
         </Box>
+        <FeedbackDialog open={feedbackOpen} onClose={() => setFeedbackOpen(false)}/>
       </Container>
     </Box>
   )
