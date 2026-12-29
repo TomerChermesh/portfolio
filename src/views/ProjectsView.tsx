@@ -150,7 +150,7 @@ export const ProjectsView: React.FC = () => {
             <Box sx={{ display: 'grid', gridTemplateColumns: {xs: '1fr', sm: '1fr 1fr'}, gap: 2.5, alignItems: 'stretch', mt: 2.5 }}>
                 {apps.map(p => <ProjectCard key={p.id} project={p}/>)}
             </Box>
-            <Typography component='h2' sx={{ color: TEXT, fontWeight: 600, fontSize: 18, mt: {xs: 5, sm: 6}, mb: 1 }}>More on GitHub</Typography>
+            <Typography component='h2' sx={{ color: TEXT, fontWeight: 600, fontSize: 18, mt: {xs: 5, sm: 6}, mb: 1 }}>More projects</Typography>
             <Box>
                 {others.map(p => <ProjectRow key={p.id} project={p}/>)}
             </Box>
