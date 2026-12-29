@@ -7,7 +7,7 @@ import { CENTER_ICON_STYLE } from '../constants/style'
 import { BubblePreview } from './BubblePreview'
 
 
-export const BubbleGraph: React.FC<BubbleGraphProps> = ({bubbles, toChangeCenterIcon, initialCenterIcon, touchHint}) => {
+export const BubbleGraph: React.FC<BubbleGraphProps> = ({bubbles, toChangeCenterIcon, initialCenterIcon, touchHint, showLabels}) => {
     const [centerIcon, setCenterIcon] = useState<React.ReactNode | null>(initialCenterIcon ?? null)
     const [hoveredId, setHoveredId] = useState<string | null>(null)
     // Touch screens only: the bubble picked by a first tap. It shows its name (and preview) the way hover does on desktop
@@ -29,7 +29,7 @@ export const BubbleGraph: React.FC<BubbleGraphProps> = ({bubbles, toChangeCenter
     // Desktop: hover shows the name, click opens.
     // Touch: the first tap shows the name (and preview), a second tap on the same bubble opens it
     const handleBubbleClick = (bubble: BubbleConfig): void => {
-        if (!canHover() && selectedId !== bubble.id) {
+        if (!showLabels && !canHover() && selectedId !== bubble.id) {
             setSelectedId(bubble.id)
             mountPreview(bubble)
             return
@@ -55,7 +55,7 @@ export const BubbleGraph: React.FC<BubbleGraphProps> = ({bubbles, toChangeCenter
 
     return (
         <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-        <Box className='bubble-graph'>
+        <Box className={`bubble-graph${showLabels ? ' has-labels' : ''}`}>
             <Box className='center-wrapper'>
                 <Box className='center-circle'>
                     <Box className='center-ring'>
@@ -110,6 +110,7 @@ export const BubbleGraph: React.FC<BubbleGraphProps> = ({bubbles, toChangeCenter
                                 <Box className='orbit-icon'>{bubble.icon}</Box>
                             </Box>
                         </ButtonBase>
+                        {showLabels && <Typography className='orbit-label' aria-hidden='true'>{bubble.label}</Typography>}
                     </Box>
                 )
             })}

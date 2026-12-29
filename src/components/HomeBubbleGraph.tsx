@@ -1,5 +1,5 @@
 import React from 'react'
-import { Box, Typography } from '@mui/material'
+import { Box, Button, Link, Typography } from '@mui/material'
 import DescriptionIcon from '@mui/icons-material/Description'
 import WorkOutlineIcon from '@mui/icons-material/WorkOutline'
 import SchoolIcon from '@mui/icons-material/School'
@@ -28,13 +28,13 @@ export const HomeBubbleGraph: React.FC<HomeBubbleGraphProps> = ({ onChangeView }
     },
     {
       id: 'linkedin',
-      label: 'LinkedIn Profile',
+      label: 'LinkedIn',
       icon: <LinkedInIcon sx={ICON_STYLE} />,
       onClick: () => openExternal(LINKEDIN_PROFILE)
     },
     {
       id: 'github',
-      label: 'GitHub Profile',
+      label: 'GitHub',
       icon: <GitHubIcon sx={ICON_STYLE} />,
       onClick: () => openExternal(GITHUB_PROFILE)
     },
@@ -58,13 +58,13 @@ export const HomeBubbleGraph: React.FC<HomeBubbleGraphProps> = ({ onChangeView }
     },
     {
       id: 'activities',
-      label: 'Additional Activities',
+      label: 'Activities',
       icon: <AutoAwesomeIcon sx={ICON_STYLE} />,
       onClick: () => onChangeView('activities')
     },
     {
       id: 'experience',
-      label: 'Professional Experience',
+      label: 'Experience',
       icon: <WorkOutlineIcon sx={ICON_STYLE} />,
       onClick: () => onChangeView('experience'),
     },
@@ -83,16 +83,33 @@ export const HomeBubbleGraph: React.FC<HomeBubbleGraphProps> = ({ onChangeView }
   ]
 
   return (
-    <Box sx={{ width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: {xs: 7, sm: 8} }}>
+    <Box sx={{ width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: {xs: 6, sm: 7} }}>
       <Box sx={{ textAlign: 'center' }}>
         <Typography component='h1' sx={{ fontSize: {xs: 28, sm: 34}, fontWeight: 600, letterSpacing: '-0.01em', color: '#e5e7eb', lineHeight: 1.15 }}>
           Tomer Chermesh
         </Typography>
         <Typography sx={{ fontFamily: FONT_MONO, fontSize: {xs: 14, sm: 15}, color: '#9ca3af', mt: 0.75 }}>
-          Full-Stack Developer
+          Full-Stack Developer{' '}
+          <Link
+            component='button'
+            onClick={() => onChangeView('experience')}
+            underline='hover'
+            aria-label='Full-Stack Developer at Epilog: see my experience'
+            sx={{ font: 'inherit', color: '#93c5fd', verticalAlign: 'baseline' }}
+          >
+            @ Epilog
+          </Link>
         </Typography>
+        <Box sx={{ display: 'flex', gap: 1.5, justifyContent: 'center', mt: 3, flexWrap: 'wrap' }}>
+          <Button variant='contained' onClick={() => onChangeView('projects')} sx={{ textTransform: 'none', borderRadius: 2, fontSize: 15, px: 2.5, color: '#fff', bgcolor: '#2563eb', '&:hover': { bgcolor: '#1d4ed8' } }}>
+            See my projects
+          </Button>
+          <Button variant='outlined' onClick={() => downloadCv(CV_FILE_PATH)} sx={{ textTransform: 'none', borderRadius: 2, fontSize: 15, px: 2.5, color: '#e5e7eb', borderColor: 'rgba(148,163,184,0.6)' }}>
+            Download CV
+          </Button>
+        </Box>
       </Box>
-      <BubbleGraph bubbles={bubbles} toChangeCenterIcon={true}/>
+      <BubbleGraph bubbles={bubbles} toChangeCenterIcon={true} showLabels/>
     </Box>
   )
 }
