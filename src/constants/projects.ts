@@ -1,3 +1,4 @@
+import ROOF_ICON from '../assets/images/projects/roof_icon.webp'
 import ONION_ICON from '../assets/images/projects/onion_icon.webp'
 import STADIUMAP_ICON from '../assets/images/projects/stadiumap_icon.webp'
 import FPL_ICON from '../assets/images/projects/fpl_icon.webp'
@@ -5,6 +6,7 @@ import WEIRWOOD_ICON from '../assets/images/projects/weirwood_icon.webp'
 import BALLOAN_ICON from '../assets/images/projects/balloan_icon.webp'
 import CLAUDE_SKILLS_LOGO from '../assets/images/claude_skills_logo.svg'
 import TIC_TAC_TOE_LOGO from '../assets/images/tictactoe_logo.svg'
+import ROOF_SHOT from '../assets/images/projects/roof_shot.webp'
 import ONION_SHOT from '../assets/images/projects/onion_shot.webp'
 import STADIUMAP_SHOT from '../assets/images/projects/stadiumap_shot.webp'
 import FPL_SHOT from '../assets/images/projects/fpl_shot.webp'
@@ -16,6 +18,7 @@ import {
     PROJECT_CLAUDE_SKILLS,
     PROJECT_FPL_MLI,
     PROJECT_ONION,
+    PROJECT_ROOF,
     PROJECT_STADIUMAP,
     PROJECT_TICTACTOE,
     PROJECT_WEIRWOOD,
@@ -38,6 +41,17 @@ export interface Project {
 
 // Live apps first, newest first; code-only projects after them
 export const PROJECTS: Project[] = [
+    {
+        id: 'roof',
+        name: 'Roof',
+        icon: ROOF_ICON,
+        iconIsTile: true,
+        description: 'Run a household together. Bills come in from Gmail on their own, next to fixed costs, income, tasks and a shared calendar, on one dashboard that shows what needs attention.',
+        tags: ['React', 'Cloudflare Workers', 'D1', 'Gmail API'],
+        url: PROJECT_ROOF,
+        repo: 'https://github.com/TomerChermesh/roof',
+        screenshot: ROOF_SHOT,
+    },
     {
         id: 'onion',
         name: 'Onion',
