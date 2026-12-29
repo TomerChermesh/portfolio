@@ -31,7 +31,7 @@ const AppIcon: React.FC<{project: Project}> = ({ project }) => (
     />
 )
 
-const ProjectCard: React.FC<{project: Project, featured?: boolean}> = ({ project, featured }) => {
+const ProjectCard: React.FC<{project: Project, featured?: boolean, flip?: boolean}> = ({ project, featured, flip }) => {
     const external = project.url?.startsWith('http')
     return (
         <Card
@@ -47,7 +47,7 @@ const ProjectCard: React.FC<{project: Project, featured?: boolean}> = ({ project
                 '&:hover': { transform: 'translateY(-3px)', borderColor: 'rgba(148,163,184,0.8)' },
             }}
         >
-            <CardContent sx={{ p: {xs: 2, sm: featured ? 3 : 2.5}, flex: 1, display: 'grid', gridTemplateColumns: {xs: '1fr', md: featured ? '1.5fr 1fr' : '1fr'}, gridTemplateRows: featured ? {md: 'auto 1fr'} : undefined, columnGap: 3, rowGap: 1.5, alignContent: 'start' }}>
+            <CardContent sx={{ p: {xs: 2, sm: featured ? 3 : 2.5}, flex: 1, display: 'grid', gridTemplateColumns: {xs: '1fr', md: featured ? (flip ? '1fr 1.5fr' : '1.5fr 1fr') : '1fr'}, gridTemplateRows: featured ? {md: 'auto 1fr'} : undefined, columnGap: 3, rowGap: 1.5, alignContent: 'start' }}>
                 <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.25 }}>
                     <AppIcon project={project}/>
                     <Box sx={{ flex: 1, minWidth: 0 }}>
@@ -65,7 +65,7 @@ const ProjectCard: React.FC<{project: Project, featured?: boolean}> = ({ project
                         target={external || !project.url ? '_blank' : undefined}
                         rel='noopener noreferrer'
                         aria-label={`Open ${project.name}`}
-                        sx={{ display: 'block', borderRadius: 2, overflow: 'hidden', border: '1px solid rgba(148,163,184,0.25)', gridColumn: {md: featured ? 1 : 'auto'}, gridRow: {md: featured ? '1 / span 5' : 'auto'}, alignSelf: 'start' }}
+                        sx={{ display: 'block', borderRadius: 2, overflow: 'hidden', border: '1px solid rgba(148,163,184,0.25)', gridColumn: {md: featured ? (flip ? 2 : 1) : 'auto'}, gridRow: {md: featured ? '1 / span 5' : 'auto'}, alignSelf: 'start' }}
                     >
                         <Box
                             component='img'
@@ -136,7 +136,9 @@ const ProjectRow: React.FC<{project: Project}> = ({ project }) => (
 
 export const ProjectsView: React.FC = () => {
     const withShots: Project[] = PROJECTS.filter(p => p.screenshot && p.url)
-    const [featured, ...apps] = withShots
+    // The two newest apps get a wide card each, the screenshot on alternating sides; the rest share a 2-column grid
+    const featured = withShots.slice(0, 2)
+    const apps = withShots.slice(2)
     const others: Project[] = PROJECTS.filter(p => !withShots.includes(p))
     return (
         <Box sx={{ width: '100%', pt: {xs: 1, sm: 2}, pb: 4, px: {xs: 1, sm: 0} }}>
@@ -146,7 +148,9 @@ export const ProjectsView: React.FC = () => {
                     Apps I designed and built on my own. Open the live ones, or read the code on GitHub.
                 </Typography>
             </Box>
-            <ProjectCard project={featured} featured/>
+            <Box sx={{ display: 'grid', gap: 2.5 }}>
+                {featured.map((p, i) => <ProjectCard key={p.id} project={p} featured flip={i % 2 === 1}/>)}
+            </Box>
             <Box sx={{ display: 'grid', gridTemplateColumns: {xs: '1fr', sm: '1fr 1fr'}, gap: 2.5, alignItems: 'stretch', mt: 2.5 }}>
                 {apps.map(p => <ProjectCard key={p.id} project={p}/>)}
             </Box>
