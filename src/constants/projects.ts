@@ -5,7 +5,6 @@ import WEIRWOOD_ICON from '../assets/images/projects/weirwood_icon.webp'
 import BALLOAN_ICON from '../assets/images/projects/balloan_icon.webp'
 import CLAUDE_SKILLS_LOGO from '../assets/images/claude_skills_logo.svg'
 import TIC_TAC_TOE_LOGO from '../assets/images/tictactoe_logo.svg'
-import CENTRIQ_LOGO from '../assets/images/centriq_logo.svg'
 import ONION_SHOT from '../assets/images/projects/onion_shot.webp'
 import STADIUMAP_SHOT from '../assets/images/projects/stadiumap_shot.webp'
 import FPL_SHOT from '../assets/images/projects/fpl_shot.webp'
@@ -14,7 +13,6 @@ import BALLOAN_SHOT from '../assets/images/projects/balloan_shot.webp'
 import TICTACTOE_SHOT from '../assets/images/projects/tictactoe_shot.webp'
 import {
     PROJECT_BALLOAN,
-    PROJECT_CENTRIQ,
     PROJECT_CLAUDE_SKILLS,
     PROJECT_FPL_MLI,
     PROJECT_ONION,
@@ -114,14 +112,5 @@ export const PROJECTS: Project[] = [
         tags: ['React', 'FastAPI', 'MongoDB', 'Gemini'],
         repo: PROJECT_TICTACTOE,
         screenshot: TICTACTOE_SHOT,
-    },
-    {
-        id: 'centriq',
-        name: 'Centriq',
-        icon: CENTRIQ_LOGO,
-        iconIsTile: false,
-        description: 'An internal platform for managing incoming calls, tasks and tags.',
-        tags: ['React', 'FastAPI', 'Python'],
-        repo: PROJECT_CENTRIQ,
     },
 ]
