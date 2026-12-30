@@ -16,14 +16,14 @@
   },
   {
     "name": "Tingo Medical",
-    "intro": "Joined as the first developer beyond the founders, playing a pivotal role in scaling the company from Seed to post-Series A and driving key technical contributions across critical clinical experiments.",
+    "intro": "First developer after the founders. Helped scale the company from Seed to post-Series A, with key work on its clinical experiments.",
     "isCurrent": false,
     "location": "Modi'in, Israel",
     "roles": [
       {
         "name": "Full-Stack Developer",
         "years": "2022-2025",
-        "description": "- Designed & built scalable server-side RESTful APIs using FastAPI and OOP principles\n- Engineered DB schemas and optimized data queries using PostgreSQL & MongoDB\n- Developed a responsive web application with React TypeScript\n- Used RTK Query for efficient Redux-based API handling across tabs\n- Integrated AWS EC2 and S3 for scalable cloud infrastructure and file storage\n- Set up CI/CD pipelines with Git for automated integration and deployment"
+        "description": "- Designed & built scalable server-side RESTful APIs using FastAPI and OOP principles\n- Engineered DB schemas and optimized data queries using PostgreSQL & MongoDB\n- Developed a responsive React TypeScript web app, with RTK Query for Redux-based API handling\n- Set up AWS EC2 and S3 for cloud infrastructure and storage, and CI/CD pipelines with Git"
       },
       {
         "name": "Software Developer",

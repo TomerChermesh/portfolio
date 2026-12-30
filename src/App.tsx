@@ -43,7 +43,9 @@ function App() {
     const goHome = () => setView('home')
     const isPhone = useMediaQuery(PHONE_QUERY, {noSsr: true})
     // Screens that are exactly one screen tall, with nothing to scroll
-    const oneScreen = view === 'home' || (view === 'projects' && isPhone)
+    const oneScreen = view === 'home' || view === 'experience' || view === 'activities' || (view === 'projects' && isPhone)
+    // Card sliders start at the top, so a card that changes height while sliding never jumps
+    const topAligned = view === 'experience' || view === 'activities'
 
     return (
         <ThemeProvider theme={theme}>
@@ -68,7 +70,7 @@ function App() {
                         flex: 1,
                         display: 'flex',
                         // Bubble graphs sit in the middle of the screen. Card pages on phones start at the top, so there is no empty gap above them
-                        alignItems: {xs: BUBBLE_VIEWS.includes(view) ? 'center' : 'flex-start', sm: 'center'},
+                        alignItems: {xs: BUBBLE_VIEWS.includes(view) ? 'center' : 'flex-start', sm: topAligned ? 'flex-start' : 'center'},
                         justifyContent: 'center',
                         pt: {xs: BUBBLE_VIEWS.includes(view) ? 0 : 1, sm: 0},
                         pb: oneScreen ? {xs: 1, sm: 2} : 3,

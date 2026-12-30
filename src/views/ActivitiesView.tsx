@@ -8,6 +8,6 @@ export const ActivitiesView: React.FC = () => {
     const activities: JobExperience[] = loadAdditionalActivities()
 
     return (
-        <JobCardsSlider jobsCardsInfo={activities} title={'additionalActivities'} cardHeight={340}/>
+        <JobCardsSlider jobsCardsInfo={activities} title={'additionalActivities'}/>
     )
 }
