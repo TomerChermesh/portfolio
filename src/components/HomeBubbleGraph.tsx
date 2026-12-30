@@ -112,10 +112,11 @@ export const HomeBubbleGraph: React.FC<HomeBubbleGraphProps> = ({ onChangeView }
           </Button>
         </Box>
       </Box>
-      <Box sx={{ flex: {xs: 1, md: '0 1 600px'}, alignSelf: 'stretch', minHeight: 0, minWidth: 0, display: 'flex' }}>
+      {/* Phones: the ring takes only the height it needs, so name and ring stay together as one centered block on tall screens */}
+      <Box sx={{ flex: {xs: '0 1 auto', md: '0 1 600px'}, alignSelf: 'stretch', minHeight: 0, minWidth: 0, display: 'flex' }}>
         <FitToBox>
           {/* Room under the ring for the bottom bubble's name */}
-          <Box sx={{ pb: '28px', px: {xs: '16px', sm: 0} }}>
+          <Box sx={{ pt: {xs: '18px', md: 0}, pb: '28px', px: {xs: '8px', sm: 0} }}>
             <BubbleGraph bubbles={bubbles} toChangeCenterIcon={true} showLabels/>
           </Box>
         </FitToBox>
