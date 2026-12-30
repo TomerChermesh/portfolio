@@ -88,7 +88,7 @@ export const Carousel: React.FC<Props> = ({ slides, label, slideLabels }) => {
         const dy = e.clientY - g.y
         if (!g.axis) {
             if (Math.abs(dx) < AXIS_LOCK_PX && Math.abs(dy) < AXIS_LOCK_PX) return
-            g.axis = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y'
+            g.axis = Math.abs(dx) * 1.2 >= Math.abs(dy) ? 'x' : 'y'
             if (g.axis === 'y') { gesture.current = null; return }
             ;(e.currentTarget as HTMLElement).setPointerCapture(e.pointerId)
             moved.current = true
@@ -105,13 +105,18 @@ export const Carousel: React.FC<Props> = ({ slides, label, slideLabels }) => {
         const g = gesture.current
         gesture.current = null
         if (!g || g.axis !== 'x') return
-        const dx = e.clientX - g.x
-        const first = g.samples[0]
-        const last = g.samples[g.samples.length - 1]
-        const velocity = (last.x - first.x) / Math.max(1, last.t - first.t) // px per ms
+        // Where the finger last was. A pointercancel (iPhone does this when it thinks a swipe might be a scroll)
+        // carries no real position, so it must never be read as a long swipe one way
+        const last = e.type === 'pointerup' ? {x: e.clientX, t: e.timeStamp} : g.samples[g.samples.length - 1]
+        const dx = last.x - g.x
+        // Speed over the last ~100 ms only, so a slow drag that ends with a still finger isn't counted as a flick
+        const recent = g.samples.filter(s => last.t - s.t <= 100)
+        const from = recent[0] ?? last
+        const velocity = (last.x - from.x) / Math.max(16, last.t - from.t) // px per ms
         let next = index
-        if (dx < -step * 0.2 || velocity < -0.35) next = index + 1
-        else if (dx > step * 0.2 || velocity > 0.35) next = index - 1
+        // The direction of the drag decides; a flick only counts when it goes the same way as the drag
+        if (dx < 0 && (dx < -step * 0.18 || velocity < -0.3)) next = index + 1
+        else if (dx > 0 && (dx > step * 0.18 || velocity > 0.3)) next = index - 1
         setDragging(false)
         go(next)
     }
