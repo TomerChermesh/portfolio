@@ -37,10 +37,11 @@ const Footer: React.FC = () => {
           gap: {xs: 1, sm: 2},
         }}
       >
-        <Typography sx={{ fontSize: 12, color: MUTED, fontFamily: FONT_MONO }}>
-          © {new Date().getFullYear()} Tomer Chermesh<Box component='span' sx={{ display: {xs: 'none', sm: 'inline'} }}> · Updated {__BUILD_DATE__}</Box>
+        {/* One line on phones: the year and build date only show from sm up */}
+        <Typography sx={{ fontSize: 12, color: MUTED, fontFamily: FONT_MONO, whiteSpace: 'nowrap' }}>
+          ©<Box component='span' sx={{ display: {xs: 'none', sm: 'inline'} }}> {new Date().getFullYear()}</Box> Tomer Chermesh<Box component='span' sx={{ display: {xs: 'none', sm: 'inline'} }}> · Updated {__BUILD_DATE__}</Box>
         </Typography>
-        <Box component='nav' aria-label='Profiles' sx={{ display: 'flex', gap: 2.5 }}>
+        <Box component='nav' aria-label='Profiles' sx={{ display: 'flex', gap: {xs: 1.75, sm: 2.5} }}>
           {FOOTER_LINKS.map(link => (
             <Link
               key={link.label}
