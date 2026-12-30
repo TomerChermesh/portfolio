@@ -265,7 +265,7 @@ body {
   }
 }
 
-/* Room for the names: stretch the ring so a label never touches the next bubble */
-.bubble-graph.has-labels { width: 500px; height: 560px; margin-bottom: 28px; }
-@media (max-width: 600px) { .bubble-graph.has-labels { width: 320px; height: 420px; } }
-@media (max-width: 380px) { .bubble-graph.has-labels { width: 280px; height: 380px; } }
+/* Names under the bubbles: a perfect circle with enough room that a name never touches the next bubble.
+   The home screen scales the whole ring down to fit, so smaller screens get a smaller circle, never a squashed one */
+.bubble-graph.has-labels { width: 560px; height: 560px; }
+@media (max-width: 600px) { .bubble-graph.has-labels { width: 400px; height: 400px; } }

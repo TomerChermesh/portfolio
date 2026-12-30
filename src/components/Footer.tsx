@@ -14,20 +14,21 @@ const FOOTER_LINKS: {label: string, href: string}[] = [
 
 const Footer: React.FC = () => {
   return (
-    <Box component='footer' sx={{ mt: 'auto', py: {xs: 2.5, sm: 3} }}>
+    <Box component='footer' sx={{ mt: 'auto', py: {xs: 1.5, sm: 3}, flexShrink: 0 }}>
       <Container
         maxWidth='lg'
         sx={{
           px: {xs: 2, sm: 3},
           display: 'flex',
-          flexDirection: {xs: 'column', sm: 'row'},
+          // One line on phones too, so one-screen pages keep their height for content
+          flexDirection: 'row',
           alignItems: 'center',
           justifyContent: 'space-between',
           gap: {xs: 1, sm: 2},
         }}
       >
         <Typography sx={{ fontSize: 12, color: MUTED, fontFamily: FONT_MONO }}>
-          © {new Date().getFullYear()} Tomer Chermesh · Updated {__BUILD_DATE__}
+          © {new Date().getFullYear()} Tomer Chermesh<Box component='span' sx={{ display: {xs: 'none', sm: 'inline'} }}> · Updated {__BUILD_DATE__}</Box>
         </Typography>
         <Box component='nav' aria-label='Profiles' sx={{ display: 'flex', gap: 2.5 }}>
           {FOOTER_LINKS.map(link => (
