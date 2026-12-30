@@ -192,7 +192,6 @@ body {
 .center-label-text.MuiTypography-root,
 .center-label-hint.MuiTypography-root,
 .touch-hint.MuiTypography-root {
-  font-family: "IBM Plex Mono", ui-monospace, Menlo, monospace;
   text-wrap: balance;
 }
 

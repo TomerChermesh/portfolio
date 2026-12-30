@@ -1,6 +1,5 @@
 import React from 'react'
 import { ButtonBase, Typography } from '@mui/material'
-import { FONT_MONO } from '../constants/style'
 import ArrowBackIosNewIcon from '@mui/icons-material/ArrowBackIosNew'
 
 type Props = {
@@ -32,7 +31,7 @@ export const BackButton: React.FC<Props> = ({ onClick }) => {
       }}
     >
       <ArrowBackIosNewIcon sx={{ fontSize: 12 }} />
-      <Typography variant='caption' sx={{ fontSize: 13, fontFamily: FONT_MONO }}>Back</Typography>
+      <Typography variant='caption' sx={{ fontSize: 13, fontWeight: 500 }}>Back</Typography>
     </ButtonBase>
   )
 }

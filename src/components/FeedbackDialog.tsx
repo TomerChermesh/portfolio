@@ -1,6 +1,5 @@
 import React, { useState } from 'react'
 import { Box, Button, Dialog, DialogActions, DialogContent, DialogTitle, TextField, Typography } from '@mui/material'
-import { FONT_MONO } from '../constants/style'
 
 const MAX = 1000
 
@@ -60,7 +59,7 @@ export const FeedbackDialog: React.FC<FeedbackDialogProps> = ({ open, onClose })
       slotProps={{paper: {sx: {bgcolor: '#0b1120', backgroundImage: 'none', color: '#e5e7eb', border: '1px solid rgba(148,163,184,0.25)', borderRadius: 3}}}}>
       {status === 'sent' ? (
         <>
-          <DialogTitle id='feedback-title' sx={{fontFamily: FONT_MONO, fontSize: 16}}>Thanks, got it</DialogTitle>
+          <DialogTitle id='feedback-title' sx={{fontSize: 17, fontWeight: 600}}>Thanks, got it</DialogTitle>
           <DialogContent>
             <Typography sx={{color: '#8b95a3', fontSize: 14}}>Your note reached Tomer. It holds no name or email, so there is no reply.</Typography>
           </DialogContent>
@@ -68,7 +67,7 @@ export const FeedbackDialog: React.FC<FeedbackDialogProps> = ({ open, onClose })
         </>
       ) : (
         <Box component='form' onSubmit={send} noValidate>
-          <DialogTitle id='feedback-title' sx={{fontFamily: FONT_MONO, fontSize: 16}}>Send feedback</DialogTitle>
+          <DialogTitle id='feedback-title' sx={{fontSize: 17, fontWeight: 600}}>Send feedback</DialogTitle>
           <DialogContent>
             <Typography sx={{color: '#8b95a3', fontSize: 14, mb: 2}}>Something broken, unclear or worth adding? A few words help. No name or email is kept.</Typography>
             <TextField

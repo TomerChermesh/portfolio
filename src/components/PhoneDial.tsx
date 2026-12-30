@@ -18,7 +18,7 @@ const mod = (a: number, n: number): number => ((a % n) + n) % n
 
 const reducedMotion = (): boolean => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
-export const PhoneDial: React.FC<{bubbles: BubbleConfig[], startId?: string}> = ({ bubbles, startId }) => {
+export const PhoneDial: React.FC<{bubbles: BubbleConfig[], startId?: string, label?: string}> = ({ bubbles, startId, label = 'Sections. Turn the dial or use the arrow keys, then open the one at the top' }) => {
     const n = bubbles.length
     const step = 360 / n
     const startIndex = Math.max(0, bubbles.findIndex(b => b.id === startId))
@@ -132,7 +132,7 @@ export const PhoneDial: React.FC<{bubbles: BubbleConfig[], startId?: string}> = 
                     ref={dialRef}
                     role='group'
                     aria-roledescription='dial'
-                    aria-label='Sections. Turn the dial or use the arrow keys, then open the one at the top'
+                    aria-label={label}
                     onPointerDown={onPointerDown}
                     onPointerMove={onPointerMove}
                     onPointerUp={onPointerUp}
@@ -212,7 +212,7 @@ export const PhoneDial: React.FC<{bubbles: BubbleConfig[], startId?: string}> = 
                     {/* Center: the name of the bubble at the top, and a way to open it */}
                     <ButtonBase
                         data-dial='center'
-                        aria-label={typeof current.label === 'string' ? `Open ${current.label}` : 'Open'}
+                        aria-label={typeof current.label === 'string' ? (current.onClick ? `Open ${current.label}` : current.label) : undefined}
                         disableRipple
                         onClick={e => { if (e.detail === 0) open(current) }}
                         sx={{
@@ -249,9 +249,11 @@ export const PhoneDial: React.FC<{bubbles: BubbleConfig[], startId?: string}> = 
                             <Typography sx={{ color: '#f1f5f9', fontWeight: 600, fontSize: Math.max(14, Math.round(center * 0.12)), lineHeight: 1.15, textAlign: 'center', px: 1 }}>
                                 {current.label}
                             </Typography>
-                            <Typography sx={{ color: '#8b95a3', fontSize: Math.max(11, Math.round(center * 0.075)), lineHeight: 1 }}>
-                                Tap to open
-                            </Typography>
+                            {current.onClick && (
+                                <Typography sx={{ color: '#8b95a3', fontSize: Math.max(11, Math.round(center * 0.075)), lineHeight: 1 }}>
+                                    Tap to open
+                                </Typography>
+                            )}
                         </Box>
                     </ButtonBase>
                 </Box>

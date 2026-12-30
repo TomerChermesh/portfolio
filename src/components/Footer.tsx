@@ -1,6 +1,5 @@
 import React, { useState } from 'react'
 import { Box, Container, Link, Typography } from '@mui/material'
-import { FONT_MONO } from '../constants/style'
 import { FeedbackDialog } from './FeedbackDialog'
 import { CV_FILE_PATH, GITHUB_PROFILE, LINKEDIN_PROFILE } from '../constants/links'
 
@@ -16,7 +15,6 @@ const FOOTER_LINKS: {label: string, href: string}[] = [
 const LINK_SX = {
   fontSize: 12,
   color: MUTED,
-  fontFamily: FONT_MONO,
   transition: 'color 0.2s ease',
   '&:hover, &:focus-visible': {color: '#e5e7eb'},
 }
@@ -39,7 +37,7 @@ const Footer: React.FC = () => {
         }}
       >
         {/* One line on phones: the year and build date only show from sm up */}
-        <Typography sx={{ fontSize: 12, color: MUTED, fontFamily: FONT_MONO, whiteSpace: 'nowrap' }}>
+        <Typography sx={{ fontSize: 12, color: MUTED, whiteSpace: 'nowrap' }}>
           ©<Box component='span' sx={{ display: {xs: 'none', sm: 'inline'} }}> {new Date().getFullYear()}</Box> Tomer Chermesh<Box component='span' sx={{ display: {xs: 'none', sm: 'inline'} }}> · Updated {__BUILD_DATE__}</Box>
         </Typography>
         <Box component='nav' aria-label='Profiles' sx={{ display: 'flex', gap: {xs: 1.75, sm: 2.5} }}>

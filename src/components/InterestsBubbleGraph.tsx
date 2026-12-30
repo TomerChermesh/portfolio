@@ -1,5 +1,7 @@
 import React from 'react'
-import { Box } from '@mui/material'
+import { Box, Typography, useMediaQuery } from '@mui/material'
+import { PHONE_QUERY } from '../views/ProjectsView'
+import { PhoneDial } from './PhoneDial'
 import SportsSoccerIcon from '@mui/icons-material/SportsSoccer'
 import SportsFootballIcon from '@mui/icons-material/SportsFootball'
 import SportsBasketballIcon from '@mui/icons-material/SportsBasketball'
@@ -58,6 +60,19 @@ export const InterestsBubbleGraph: React.FC = () => {
       icon: <Diversity1Icon sx={ICON_STYLE} />
     }
   ]
+
+  const isPhone = useMediaQuery(PHONE_QUERY, {noSsr: true})
+
+  // Phones: the interests turn on the same dial as the home screen, with the name in the center
+  if (isPhone) {
+    return (
+      <Box sx={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'flex-start',
+        '&::before': { content: '""', flex: '1 1 0' }, '&::after': { content: '""', flex: '2 1 0' } }}>
+        <Typography component='h1' sx={{ fontSize: 28, fontWeight: 600, color: '#e5e7eb', mb: 3, flexShrink: 0 }}>Interests</Typography>
+        <PhoneDial bubbles={bubbles} label='Interests. Turn the dial or use the arrow keys'/>
+      </Box>
+    )
+  }
 
   return (
     <Box sx={{ width: '100%', display: 'flex', justifyContent: 'center', alignItems: 'center' }}>

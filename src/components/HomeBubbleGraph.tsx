@@ -3,6 +3,7 @@ import { Box, Button, Link, Typography, useMediaQuery } from '@mui/material'
 import { PHONE_QUERY } from '../views/ProjectsView'
 import { PhoneDial } from './PhoneDial'
 import DescriptionIcon from '@mui/icons-material/Description'
+import DownloadIcon from '@mui/icons-material/FileDownloadOutlined'
 import WorkOutlineIcon from './icons/WorkOutlineIcon'
 import SchoolIcon from '@mui/icons-material/School'
 import InterestsIcon from '@mui/icons-material/Interests'
@@ -18,7 +19,7 @@ import { BubbleGraph } from './BubbleGraph'
 import FitToBox from './FitToBox'
 import { BubbleConfig, HomeBubbleGraphProps } from '../types/bubble'
 import { CV_FILE_PATH, GITHUB_PROFILE, LINKEDIN_PROFILE } from '../constants/links'
-import { FONT_MONO, ICON_STYLE } from '../constants/style'
+import { ICON_STYLE } from '../constants/style'
 
 
 export const HomeBubbleGraph: React.FC<HomeBubbleGraphProps> = ({ onChangeView }) => {
@@ -99,7 +100,7 @@ export const HomeBubbleGraph: React.FC<HomeBubbleGraphProps> = ({ onChangeView }
         <Typography component='h1' sx={{ fontSize: {xs: 28, sm: 34, md: 44}, fontWeight: 600, letterSpacing: '-0.01em', color: '#e5e7eb', lineHeight: 1.15 }}>
           Tomer Chermesh
         </Typography>
-        <Typography sx={{ fontFamily: FONT_MONO, fontSize: {xs: 14, sm: 15}, color: '#9ca3af', mt: 0.75 }}>
+        <Typography sx={{ fontSize: {xs: 15, sm: 16}, fontWeight: 500, color: '#9ca3af', mt: 0.75 }}>
           Full-Stack Developer{' '}
           <Link
             component='button'
@@ -112,10 +113,10 @@ export const HomeBubbleGraph: React.FC<HomeBubbleGraphProps> = ({ onChangeView }
           </Link>
         </Typography>
         <Box sx={{ display: 'flex', gap: 1.5, justifyContent: {xs: 'center', md: 'flex-start'}, mt: {xs: 2, sm: 3}, flexWrap: 'wrap' }}>
-          <Button variant='contained' onClick={() => onChangeView('projects')} sx={{ textTransform: 'none', borderRadius: 2, fontSize: 15, px: 2.5, color: '#fff', bgcolor: '#2563eb', '&:hover': { bgcolor: '#1d4ed8' } }}>
+          <Button variant='contained' onClick={() => onChangeView('projects')}>
             See my projects
           </Button>
-          <Button variant='outlined' onClick={() => downloadCv(CV_FILE_PATH)} sx={{ textTransform: 'none', borderRadius: 2, fontSize: 15, px: 2.5, color: '#e5e7eb', borderColor: 'rgba(148,163,184,0.6)' }}>
+          <Button variant='outlined' startIcon={<DownloadIcon/>} onClick={() => downloadCv(CV_FILE_PATH)}>
             Download CV
           </Button>
         </Box>

@@ -90,11 +90,11 @@ const ProjectCard: React.FC<{project: Project, featured?: boolean, flip?: boolea
                     {project.url && (
                         <Button
                             variant='contained'
-                            endIcon={external ? <OpenInNewIcon sx={{ fontSize: 16 }}/> : undefined}
+                            endIcon={external ? <OpenInNewIcon/> : undefined}
                             href={project.url}
                             target={external ? '_blank' : undefined}
                             rel='noopener noreferrer'
-                            sx={{ flex: '1 1 auto', whiteSpace: 'nowrap', textTransform: 'none', borderRadius: 2, color: '#fff', bgcolor: '#2563eb', '&:hover': { bgcolor: '#1d4ed8' } }}
+                            sx={{ flex: '1 1 auto' }}
                         >
                             Open {project.name}
                         </Button>
@@ -105,7 +105,7 @@ const ProjectCard: React.FC<{project: Project, featured?: boolean, flip?: boolea
                         href={project.repo}
                         target='_blank'
                         rel='noopener noreferrer'
-                        sx={{ flex: '1 1 auto', whiteSpace: 'nowrap', textTransform: 'none', borderRadius: 2, color: TEXT, borderColor: 'rgba(148,163,184,0.6)' }}
+                        sx={{ flex: '1 1 auto' }}
                     >
                         View code
                     </Button>
@@ -126,9 +126,9 @@ const ProjectRow: React.FC<{project: Project}> = ({ project }) => (
         </Box>
         <Box sx={{ display: 'flex', gap: 1, flexShrink: 0, pl: {xs: 7.5, sm: 0} }}>
             {project.url && (
-                <Button variant='text' href={project.url} sx={{ textTransform: 'none', color: '#93c5fd' }}>Open {project.name}</Button>
+                <Button variant='text' href={project.url}>Open {project.name}</Button>
             )}
-            <Button variant='outlined' startIcon={<GitHubIcon/>} href={project.repo} target='_blank' rel='noopener noreferrer' sx={{ whiteSpace: 'nowrap', textTransform: 'none', borderRadius: 2, color: TEXT, borderColor: 'rgba(148,163,184,0.6)' }}>
+            <Button variant='outlined' startIcon={<GitHubIcon/>} href={project.repo} target='_blank' rel='noopener noreferrer'>
                 View code
             </Button>
         </Box>
@@ -262,7 +262,7 @@ const PhoneProjects: React.FC = () => {
         <Box sx={{ height: '100%', minHeight: 0, display: 'flex', flexDirection: 'column', gap: 1.5 }}>
             <Box sx={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', px: 0.5 }}>
                 <Typography component='h1' sx={{ color: TEXT, fontWeight: 600, fontSize: 22 }}>Projects</Typography>
-                <Typography aria-hidden sx={{ color: MUTED, fontSize: 13, fontFamily: FONT_MONO }}>{index + 1} / {PROJECTS.length}</Typography>
+                <Typography aria-hidden sx={{ color: MUTED, fontSize: 13, fontVariantNumeric: 'tabular-nums' }}>{index + 1} / {PROJECTS.length}</Typography>
             </Box>
 
             <Box

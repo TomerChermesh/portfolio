@@ -111,7 +111,6 @@ export const JobCardsSlider: React.FC<props> = ({title, jobsCardsInfo}) => {
 
                                 <CardContent
                                     sx={{
-                                        fontFamily: FONT_MONO,
                                         fontSize: 16,
                                         // Room under the last line so it never sits on the card border
                                         pb: {xs: 2, sm: 2.5},
@@ -242,7 +241,7 @@ export const JobCardsSlider: React.FC<props> = ({title, jobsCardsInfo}) => {
                                                     {role.name}
                                                 </Typography>
 
-                                                <Typography sx={{ fontSize: 12, color: '#9ca3af', fontFamily: FONT_MONO }}>
+                                                <Typography sx={{ fontSize: 12, color: '#9ca3af', fontVariantNumeric: 'tabular-nums' }}>
                                                     {role.years}
                                                 </Typography>
 
