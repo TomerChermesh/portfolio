@@ -25,9 +25,47 @@ const viewFromHash = (): View => {
     return LINKABLE_VIEWS.includes(hash) ? hash : 'home'
 }
 
+// One button style for the whole site: pill-shaped like the bubbles, a lit blue primary and a quiet glass secondary
 const theme: Theme = createTheme({
-    palette: {mode: 'dark', background: {default: '#020617', paper: '#020617'}},
-    typography: {fontFamily: FONT_SANS},
+    palette: {mode: 'dark', primary: {main: '#3b82f6'}, background: {default: '#020617', paper: '#020617'}},
+    typography: {fontFamily: FONT_SANS, button: {textTransform: 'none', fontWeight: 600, letterSpacing: 0}},
+    components: {
+        MuiButton: {
+            defaultProps: {disableElevation: true},
+            styleOverrides: {
+                root: {
+                    borderRadius: 999,
+                    minHeight: 44,
+                    paddingInline: 22,
+                    fontSize: 15,
+                    whiteSpace: 'nowrap',
+                    transition: 'transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease',
+                    '&:active': {transform: 'translateY(1px)'},
+                    '&.Mui-focusVisible': {outline: '2px solid #93c5fd', outlineOffset: 2},
+                    '& .MuiButton-startIcon > *:nth-of-type(1), & .MuiButton-endIcon > *:nth-of-type(1)': {fontSize: 18},
+                },
+                contained: {
+                    color: '#fff',
+                    background: 'linear-gradient(180deg, #3b82f6 0%, #2563eb 100%)',
+                    border: '1px solid rgba(147,197,253,0.45)',
+                    boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.22), 0 10px 26px -10px rgba(37,99,235,0.85)',
+                    '&:hover': {
+                        background: 'linear-gradient(180deg, #60a5fa 0%, #3b82f6 100%)',
+                        boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.28), 0 12px 30px -10px rgba(59,130,246,0.95)',
+                    },
+                    '&.Mui-disabled': {color: 'rgba(255,255,255,0.7)', background: '#1e3a8a', border: '1px solid transparent'},
+                },
+                outlined: {
+                    color: '#e5e7eb',
+                    background: 'rgba(15,23,42,0.55)',
+                    border: '1px solid rgba(96,165,250,0.35)',
+                    backdropFilter: 'blur(6px)',
+                    '&:hover': {background: 'rgba(30,41,59,0.7)', borderColor: 'rgba(147,197,253,0.75)'},
+                },
+                text: {color: '#93c5fd', '&:hover': {background: 'rgba(59,130,246,0.1)'}},
+            },
+        },
+    },
 })
 
 function App() {
@@ -43,7 +81,7 @@ function App() {
     const goHome = () => setView('home')
     const isPhone = useMediaQuery(PHONE_QUERY, {noSsr: true})
     // Screens that are exactly one screen tall, with nothing to scroll
-    const oneScreen = view === 'home' || view === 'experience' || view === 'activities' || (view === 'projects' && isPhone)
+    const oneScreen = view === 'home' || view === 'experience' || view === 'activities' || (isPhone && (view === 'projects' || view === 'interests'))
     // Card sliders start at the top, so a card that changes height while sliding never jumps
     const topAligned = view === 'experience' || view === 'activities'
 

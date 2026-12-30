@@ -83,8 +83,7 @@ export const EducationCardsSlider: React.FC<props> = ({title, educationCardsInfo
 
                                 <CardContent
                                     sx={{
-                                        fontFamily: FONT_MONO,
-                                        fontSize: 16,
+                                                                                fontSize: 16,
                                         // Room under the last line so it never sits on the card border
                                         pb: 3,
                                         '&:last-child': { pb: 3 },

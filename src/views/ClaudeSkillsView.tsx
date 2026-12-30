@@ -158,7 +158,7 @@ const SkillCard: React.FC<{skill: ClaudeSkill, onInstall: () => void}> = ({ skil
                     variant='contained'
                     startIcon={<ExtensionIcon/>}
                     onClick={onInstall}
-                    sx={{ flex: '1 1 auto', whiteSpace: 'nowrap', textTransform: 'none', borderRadius: 2, color: '#fff', bgcolor: '#2563eb', '&:hover': { bgcolor: '#1d4ed8' } }}
+                    sx={{ flex: '1 1 auto' }}
                 >
                     Install via marketplace
                 </Button>
@@ -166,7 +166,7 @@ const SkillCard: React.FC<{skill: ClaudeSkill, onInstall: () => void}> = ({ skil
                     variant='outlined'
                     startIcon={<DownloadIcon/>}
                     href={claudeSkillZipUrl(skill.id)}
-                    sx={{ flex: '1 1 auto', whiteSpace: 'nowrap', textTransform: 'none', borderRadius: 2, color: TEXT, borderColor: 'rgba(148,163,184,0.6)' }}
+                    sx={{ flex: '1 1 auto' }}
                 >
                     Download ZIP
                 </Button>
