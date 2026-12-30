@@ -1,5 +1,7 @@
 import React from 'react'
-import { Box, Button, Link, Typography } from '@mui/material'
+import { Box, Button, Link, Typography, useMediaQuery } from '@mui/material'
+import { PHONE_QUERY } from '../views/ProjectsView'
+import { PhoneDial } from './PhoneDial'
 import DescriptionIcon from '@mui/icons-material/Description'
 import WorkOutlineIcon from './icons/WorkOutlineIcon'
 import SchoolIcon from '@mui/icons-material/School'
@@ -20,6 +22,7 @@ import { FONT_MONO, ICON_STYLE } from '../constants/style'
 
 
 export const HomeBubbleGraph: React.FC<HomeBubbleGraphProps> = ({ onChangeView }) => {
+    const isPhone = useMediaQuery(PHONE_QUERY, {noSsr: true})
     const bubbles: BubbleConfig[] = [
     {
       id: 'cv',
@@ -112,7 +115,7 @@ export const HomeBubbleGraph: React.FC<HomeBubbleGraphProps> = ({ onChangeView }
           </Button>
         </Box>
       </Box>
-      {/* Phones: the ring takes only the height it needs, so name and ring stay together as one centered block on tall screens */}
+      {isPhone ? <PhoneDial bubbles={bubbles} startId='projects'/> : (
       <Box sx={{ flex: {xs: '0 1 auto', md: '0 1 600px'}, alignSelf: 'stretch', minHeight: 0, minWidth: 0, display: 'flex' }}>
         <FitToBox>
           {/* Room under the ring for the bottom bubble's name */}
@@ -121,6 +124,7 @@ export const HomeBubbleGraph: React.FC<HomeBubbleGraphProps> = ({ onChangeView }
           </Box>
         </FitToBox>
       </Box>
+      )}
     </Box>
   )
 }
