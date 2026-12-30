@@ -60,7 +60,7 @@ function App() {
                     background: 'radial-gradient(circle at top, #1f2933 0, #05070b 55%, #020308 100%)',
                 }}
             >
-                <Container component='header' maxWidth='lg' sx={{ position: 'relative', height: {xs: 52, sm: 64}, flexShrink: 0 }}>
+                <Container component='header' maxWidth='lg' sx={{ position: 'relative', height: {xs: 'calc(52px + env(safe-area-inset-top))', sm: 'calc(64px + env(safe-area-inset-top))'}, pt: 'env(safe-area-inset-top)', flexShrink: 0 }}>
                     {view !== 'home' && <BackButton onClick={goHome}/>}
                     <BuyMeCoffeeButton/>
                 </Container>

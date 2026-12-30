@@ -89,7 +89,12 @@ export const HomeBubbleGraph: React.FC<HomeBubbleGraphProps> = ({ onChangeView }
   return (
     // One screen, no scrolling: the ring takes whatever height is left and scales to fit it.
     // On wide screens the name sits to the left of the ring, so the ring gets the full height
-    <Box sx={{ width: '100%', height: '100%', display: 'flex', flexDirection: {xs: 'column', md: 'row'}, alignItems: 'center', justifyContent: 'center', gap: {xs: 3.5, sm: 4, md: 8} }}>
+    // Phones: the block sits a little above the middle (1 part space above, 2 below), close to the top like an app screen
+    <Box sx={{ width: '100%', height: '100%', display: 'flex', flexDirection: {xs: 'column', md: 'row'}, alignItems: 'center', justifyContent: {xs: 'flex-start', md: 'center'}, gap: {xs: 3.5, sm: 4, md: 8},
+      '&::before, &::after': { content: '""', display: {xs: 'block', md: 'none'}, flexShrink: 1, minHeight: 0 },
+      '&::before': { flexGrow: 1, mb: {xs: -3.5, sm: -4} },
+      '&::after': { flexGrow: 2, mt: {xs: -3.5, sm: -4} },
+    }}>
       <Box sx={{ textAlign: {xs: 'center', md: 'left'}, flexShrink: 0, pt: {xs: 0.5, md: 0} }}>
         <Typography component='h1' sx={{ fontSize: {xs: 28, sm: 34, md: 44}, fontWeight: 600, letterSpacing: '-0.01em', color: '#e5e7eb', lineHeight: 1.15 }}>
           Tomer Chermesh
