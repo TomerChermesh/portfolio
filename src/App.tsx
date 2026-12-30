@@ -81,9 +81,9 @@ function App() {
     const goHome = () => setView('home')
     const isPhone = useMediaQuery(PHONE_QUERY, {noSsr: true})
     // Screens that are exactly one screen tall, with nothing to scroll
-    const oneScreen = view === 'home' || view === 'experience' || view === 'activities' || (isPhone && (view === 'projects' || view === 'interests'))
+    const oneScreen = view === 'home' || view === 'experience' || view === 'activities' || view === 'education' || (isPhone && (view === 'projects' || view === 'interests'))
     // Card sliders start at the top, so a card that changes height while sliding never jumps
-    const topAligned = view === 'experience' || view === 'activities'
+    const topAligned = view === 'experience' || view === 'activities' || view === 'education'
 
     return (
         <ThemeProvider theme={theme}>
@@ -91,8 +91,11 @@ function App() {
             <Box
                 sx={{
                     // Home is exactly one screen tall, with nothing to scroll; other pages grow with their content
-                    minHeight: '100vh',
-                    ...(oneScreen && {height: '100dvh', overflow: 'hidden', overscrollBehavior: 'none'}),
+                    // One-screen pages are pinned to the visible screen itself (position fixed, inset 0) rather than sized in vh units,
+                    // which on iPhone (home screen app, Safari toolbars) can be taller than what is visible and push the footer off screen
+                    ...(oneScreen
+                        ? {position: 'fixed', inset: 0, overflow: 'hidden', overscrollBehavior: 'none'}
+                        : {minHeight: '100dvh'}),
                     display: 'flex',
                     flexDirection: 'column',
                     background: 'radial-gradient(circle at top, #1f2933 0, #05070b 55%, #020308 100%)',

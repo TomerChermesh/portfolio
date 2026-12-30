@@ -1,6 +1,7 @@
 import { FONT_MONO } from '../constants/style'
-import React, { useRef, useState, useCallback, RefObject } from 'react'
-import { Box, ButtonBase, Card, CardContent, Typography } from '@mui/material'
+import React from 'react'
+import { Box, Card, CardContent, Typography } from '@mui/material'
+import { Carousel } from './Carousel'
 import type { Course, EducationExperience } from '../types/experience'
 
 type props = {
@@ -8,57 +9,26 @@ type props = {
     educationCardsInfo: EducationExperience[]
 }
 
-export const EducationCardsSlider: React.FC<props> = ({title, educationCardsInfo}) => {
-    const [activeIndex, setActiveIndex] = useState<number>(0)
-    const scrollRef: RefObject<HTMLDivElement | null> = useRef<HTMLDivElement | null>(null)
-
-    const handleScroll = useCallback((): void => {
-        const c: HTMLDivElement | null = scrollRef.current
-        if (!c) return
-
-        const index: number = Math.round(c.scrollLeft / c.clientWidth)
-        if (index !== activeIndex) setActiveIndex(index)
-    }, [activeIndex])
-
-    const scrollTo = useCallback((index: number): void => {
-        const c: HTMLDivElement | null = scrollRef.current
-        if (!c) return
-
-        c.scrollTo({left: index * c.clientWidth, behavior: 'smooth'})
-    }, [])
-
-    return (
-        <Box sx={{pt: {xs: 1, sm: 2}}}>
-            <Box
-                ref={scrollRef}
-                onScroll={handleScroll}
-                sx={{
-                    overflowX: 'auto',
-                    pb: 2,
-                    scrollSnapType: 'x mandatory',
-                    scrollBehavior: 'smooth',
-                    scrollbarWidth: 'none',
-                    '&::-webkit-scrollbar': {display: 'none'},
-                }}
-            >
-                <Box sx={{display: 'flex', minWidth: '100%'}}>
-                    {educationCardsInfo.map(school => (
-                        <Box key={school.name}
-                             sx={{flex: '0 0 100%', scrollSnapAlign: 'start', px: {xs: 0.5, sm: 1}, display: 'flex', justifyContent: 'center', minWidth: 0}}>
-                            <Card
+// Same carousel as the experience cards (see Carousel)
+export const EducationCardsSlider: React.FC<props> = ({title, educationCardsInfo}) => (
+    <Carousel
+        label={title}
+        slideLabels={educationCardsInfo.map(item => item.name)}
+        slides={educationCardsInfo.map((school) => (
+                            <Card key={school.name}
                                 sx={{
                                     bgcolor: '#020617',
                                     borderRadius: 3,
                                     border: '1px solid rgba(148,163,184,0.5)',
                                     // No shadow: the slider clips it at its edges, which showed as a grey box behind the card on phones
                                     boxShadow: 'none',
-                                    width: {xs: '100%', sm: '80%', md: '65%'},
+                                    width: '100%',
                                     minWidth: 0,
-                                    height: {xs: 'auto', sm: '60vh'},
-                                    // Phones: plain block that grows with its content. From sm up: fixed height that scrolls inside
-                                    display: {xs: 'block', sm: 'flex'},
+                                    maxHeight: 'var(--carousel-room)',
+                                    display: 'flex',
                                     flexDirection: 'column',
-                                    overflowY: {xs: 'visible', sm: 'auto'}
+                                    overflowY: 'auto',
+                                    scrollbarWidth: 'thin',
                                 }}
                             >
                                 <Box
@@ -229,36 +199,6 @@ export const EducationCardsSlider: React.FC<props> = ({title, educationCardsInfo
                                     )}
                                 </CardContent>
                             </Card>
-                        </Box>
-                    ))}
-                </Box>
-            </Box>
-
-            <Box sx={{ display: 'flex', justifyContent: 'center', gap: 0.25, mt: 1 }}>
-                {educationCardsInfo.map((_: EducationExperience, index: number) => (
-                    <ButtonBase
-                        key={index}
-                        onClick={() => scrollTo(index)}
-                        aria-label={`Show card ${index + 1} of ${educationCardsInfo.length}`}
-                        aria-current={index === activeIndex ? 'true' : undefined}
-                        sx={{
-                            width: 24,
-                            height: 24,
-                            borderRadius: '50%',
-                            '&::after': {
-                                content: '""',
-                                width: 8,
-                                height: 8,
-                                borderRadius: '50%',
-                                transition: 'all 0.2s ease',
-                                bgcolor: index === activeIndex ? '#e5e7eb' : 'rgba(148,163,184,0.6)',
-                                transform: index === activeIndex ? 'scale(1.3)' : 'scale(1)',
-                            },
-                            '&.Mui-focusVisible': {outline: '2px solid #60a5fa'},
-                        }}
-                    />
-                ))}
-            </Box>
-        </Box>
-    )
-}
+        ))}
+    />
+)
