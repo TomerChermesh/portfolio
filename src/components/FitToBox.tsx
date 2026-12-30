@@ -29,7 +29,7 @@ const FitToBox: React.FC<{children: React.ReactNode}> = ({ children }) => {
     }, [])
 
     return (
-        <Box ref={outerRef} sx={{ flex: 1, minHeight: 0, width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+        <Box ref={outerRef} sx={{ flex: '1 1 auto', minHeight: 0, width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
             {/* The placeholder takes the scaled size, so the layout around it stays exact */}
             <Box sx={{ width: fit.width * fit.scale || 'auto', height: fit.height * fit.scale || 'auto', flexShrink: 0 }}>
                 <Box ref={innerRef} sx={{ width: 'max-content', transform: `scale(${fit.scale})`, transformOrigin: 'top left' }}>
