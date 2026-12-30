@@ -1,18 +1,39 @@
 import { FONT_MONO } from '../constants/style'
-import React, { useRef, useState, useCallback, RefObject } from 'react'
+import React, { useRef, useState, useCallback, useLayoutEffect, RefObject } from 'react'
 import { Box, ButtonBase, Card, CardContent, Typography } from '@mui/material'
 import type { JobExperience, Role } from '../types/experience'
 
 type props = {
     title: string
     jobsCardsInfo: JobExperience[]
-    // Card height from the sm breakpoint up. On phones cards grow with their content and the page scrolls
-    cardHeight?: string | number
 }
 
-export const JobCardsSlider: React.FC<props> = ({title, jobsCardsInfo, cardHeight = '60vh'}) => {
+// Cards are as tall as their content, pinned to the top, and the page never scrolls.
+// If a card is ever taller than the screen (a very short window), only that card scrolls inside
+export const JobCardsSlider: React.FC<props> = ({title, jobsCardsInfo}) => {
     const [activeIndex, setActiveIndex] = useState<number>(0)
     const scrollRef: RefObject<HTMLDivElement | null> = useRef<HTMLDivElement | null>(null)
+    const outerRef = useRef<HTMLDivElement | null>(null)
+    const dotsRef = useRef<HTMLDivElement | null>(null)
+    const cardRefs = useRef<(HTMLDivElement | null)[]>([])
+    // The slider is as tall as the card on screen (so the dots sit right under it), and never taller than the space left
+    const [fit, setFit] = useState<{room: number, row: number} | null>(null)
+
+    useLayoutEffect(() => {
+        const outer = outerRef.current
+        const card = cardRefs.current[activeIndex]
+        if (!outer || !card) return
+        const measure = () => {
+            const room = Math.max(160, outer.clientHeight - (dotsRef.current?.offsetHeight ?? 0) - 12)
+            const row = Math.min(card.scrollHeight, room) + 8
+            setFit(prev => (prev?.room === room && prev?.row === row) ? prev : {room, row})
+        }
+        measure()
+        const observer = new ResizeObserver(measure)
+        observer.observe(outer)
+        observer.observe(card)
+        return () => observer.disconnect()
+    }, [activeIndex])
 
     const handleScroll = useCallback((): void => {
         const c: HTMLDivElement | null = scrollRef.current
@@ -30,24 +51,29 @@ export const JobCardsSlider: React.FC<props> = ({title, jobsCardsInfo, cardHeigh
     }, [])
 
     return (
-        <Box sx={{pt: {xs: 1, sm: 2}}}>
+        <Box ref={outerRef} sx={{pt: {xs: 0.5, sm: 2}, height: '100%', minHeight: 0, display: 'flex', flexDirection: 'column'}}>
             <Box
                 ref={scrollRef}
                 onScroll={handleScroll}
                 sx={{
+                    flex: 'none',
+                    height: fit ? fit.row : 'auto',
+                    transition: 'height 0.25s ease',
+                    '@media (prefers-reduced-motion: reduce)': { transition: 'none' },
                     overflowX: 'auto',
-                    pb: 2,
+                    overflowY: 'hidden',
                     scrollSnapType: 'x mandatory',
                     scrollBehavior: 'smooth',
                     scrollbarWidth: 'none',
                     '&::-webkit-scrollbar': {display: 'none'},
                 }}
             >
-                <Box sx={{display: 'flex', minWidth: '100%'}}>
-                    {jobsCardsInfo.map(company => (
+                <Box sx={{display: 'flex', minWidth: '100%', alignItems: 'flex-start'}}>
+                    {jobsCardsInfo.map((company, cardIndex) => (
                         <Box key={company.name}
-                             sx={{flex: '0 0 100%', scrollSnapAlign: 'start', px: {xs: 0.5, sm: 1}, display: 'flex', justifyContent: 'center', minWidth: 0}}>
+                             sx={{flex: '0 0 100%', scrollSnapAlign: 'start', px: {xs: 0.5, sm: 1}, display: 'flex', justifyContent: 'center', alignItems: 'flex-start', minWidth: 0}}>
                             <Card
+                                ref={(el: HTMLDivElement | null) => { cardRefs.current[cardIndex] = el }}
                                 sx={{
                                     bgcolor: '#020617',
                                     borderRadius: 3,
@@ -56,11 +82,11 @@ export const JobCardsSlider: React.FC<props> = ({title, jobsCardsInfo, cardHeigh
                                     boxShadow: 'none',
                                     width: {xs: '100%', sm: '80%', md: '65%'},
                                     minWidth: 0,
-                                    height: {xs: 'auto', sm: cardHeight},
-                                    // Phones: plain block that grows with its content. From sm up: fixed height that scrolls inside
-                                    display: {xs: 'block', sm: 'flex'},
+                                    maxHeight: fit ? fit.room : 'none',
+                                    display: 'flex',
                                     flexDirection: 'column',
-                                    overflowY: {xs: 'visible', sm: 'auto'}
+                                    overflowY: 'auto',
+                                    scrollbarWidth: 'thin',
                                 }}
                             >
                                 <Box
@@ -69,7 +95,7 @@ export const JobCardsSlider: React.FC<props> = ({title, jobsCardsInfo, cardHeigh
                                         alignItems: 'center',
                                         gap: 1,
                                         px: 1.5,
-                                        py: 1,
+                                        py: {xs: 0.75, sm: 1},
                                         borderBottom: '1px solid rgba(30,64,175,0.5)',
                                         fontSize: 12,
                                         color: '#9ca3af',
@@ -88,8 +114,8 @@ export const JobCardsSlider: React.FC<props> = ({title, jobsCardsInfo, cardHeigh
                                         fontFamily: FONT_MONO,
                                         fontSize: 16,
                                         // Room under the last line so it never sits on the card border
-                                        pb: 3,
-                                        '&:last-child': { pb: 3 },
+                                        pb: {xs: 2, sm: 2.5},
+                                        '&:last-child': { pb: {xs: 2, sm: 2.5} },
                                     }}
                                 >
                                     <Box
@@ -157,8 +183,8 @@ export const JobCardsSlider: React.FC<props> = ({title, jobsCardsInfo, cardHeigh
                                                     justifyContent: 'center',
                                                     borderRadius: 2,
                                                     border: '1px solid rgba(148,163,184,0.5)',
-                                                    width: 50,
-                                                    height: 50,
+                                                    width: {xs: 36, sm: 50},
+                                                    height: {xs: 36, sm: 50},
                                                     overflow: 'hidden',
                                                     bgcolor: '#020617'
                                                 }}
@@ -203,9 +229,11 @@ export const JobCardsSlider: React.FC<props> = ({title, jobsCardsInfo, cardHeigh
                                             <Box key={`${role.name}-${role.years}`} sx={{
                                                 display: 'flex',
                                                 alignItems: 'center',
-                                                gap: 1,
+                                                columnGap: 1,
+                                                rowGap: {xs: 0.5, sm: 0.75},
                                                 flexWrap: 'wrap',
-                                                mb: 1.5
+                                                mb: {xs: 1, sm: 1.5},
+                                                '&:last-child': { mb: 0 },
                                             }}>
                                                 <Typography
                                                     className='entry-title'
@@ -222,7 +250,7 @@ export const JobCardsSlider: React.FC<props> = ({title, jobsCardsInfo, cardHeigh
                                                     <Typography
                                                         key={index}
                                                         className='entry-body'
-                                                        sx={{ fontSize: 12, color: '#d1d5db', width: '100%' }}
+                                                        sx={{ fontSize: 12, lineHeight: {xs: 1.45, sm: 1.5}, color: '#d1d5db', width: '100%' }}
                                                     >
                                                         {`• ${line.replace(/^-+\s*/, '')}`}
                                                     </Typography>
@@ -237,7 +265,7 @@ export const JobCardsSlider: React.FC<props> = ({title, jobsCardsInfo, cardHeigh
                 </Box>
             </Box>
 
-            <Box sx={{ display: 'flex', justifyContent: 'center', gap: 0.25, mt: 1 }}>
+            <Box ref={dotsRef} sx={{ display: 'flex', justifyContent: 'center', gap: 0.25, mt: 0.5, flexShrink: 0 }}>
                 {jobsCardsInfo.map((_: JobExperience, index: number) => (
                     <ButtonBase
                         key={index}
