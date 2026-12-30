@@ -13,6 +13,7 @@ import ExtensionIcon from '@mui/icons-material/Extension'
 
 import { downloadCv, openExternal } from '../utils/external'
 import { BubbleGraph } from './BubbleGraph'
+import FitToBox from './FitToBox'
 import { BubbleConfig, HomeBubbleGraphProps } from '../types/bubble'
 import { CV_FILE_PATH, GITHUB_PROFILE, LINKEDIN_PROFILE } from '../constants/links'
 import { FONT_MONO, ICON_STYLE } from '../constants/style'
@@ -83,9 +84,11 @@ export const HomeBubbleGraph: React.FC<HomeBubbleGraphProps> = ({ onChangeView }
   ]
 
   return (
-    <Box sx={{ width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: {xs: 6, sm: 7} }}>
-      <Box sx={{ textAlign: 'center' }}>
-        <Typography component='h1' sx={{ fontSize: {xs: 28, sm: 34}, fontWeight: 600, letterSpacing: '-0.01em', color: '#e5e7eb', lineHeight: 1.15 }}>
+    // One screen, no scrolling: the ring takes whatever height is left and scales to fit it.
+    // On wide screens the name sits to the left of the ring, so the ring gets the full height
+    <Box sx={{ width: '100%', height: '100%', display: 'flex', flexDirection: {xs: 'column', md: 'row'}, alignItems: 'center', justifyContent: 'center', gap: {xs: 3.5, sm: 4, md: 8} }}>
+      <Box sx={{ textAlign: {xs: 'center', md: 'left'}, flexShrink: 0, pt: {xs: 0.5, md: 0} }}>
+        <Typography component='h1' sx={{ fontSize: {xs: 28, sm: 34, md: 44}, fontWeight: 600, letterSpacing: '-0.01em', color: '#e5e7eb', lineHeight: 1.15 }}>
           Tomer Chermesh
         </Typography>
         <Typography sx={{ fontFamily: FONT_MONO, fontSize: {xs: 14, sm: 15}, color: '#9ca3af', mt: 0.75 }}>
@@ -100,7 +103,7 @@ export const HomeBubbleGraph: React.FC<HomeBubbleGraphProps> = ({ onChangeView }
             @ Epilog
           </Link>
         </Typography>
-        <Box sx={{ display: 'flex', gap: 1.5, justifyContent: 'center', mt: 3, flexWrap: 'wrap' }}>
+        <Box sx={{ display: 'flex', gap: 1.5, justifyContent: {xs: 'center', md: 'flex-start'}, mt: {xs: 2, sm: 3}, flexWrap: 'wrap' }}>
           <Button variant='contained' onClick={() => onChangeView('projects')} sx={{ textTransform: 'none', borderRadius: 2, fontSize: 15, px: 2.5, color: '#fff', bgcolor: '#2563eb', '&:hover': { bgcolor: '#1d4ed8' } }}>
             See my projects
           </Button>
@@ -109,7 +112,14 @@ export const HomeBubbleGraph: React.FC<HomeBubbleGraphProps> = ({ onChangeView }
           </Button>
         </Box>
       </Box>
-      <BubbleGraph bubbles={bubbles} toChangeCenterIcon={true} showLabels/>
+      <Box sx={{ flex: {xs: 1, md: '0 1 600px'}, alignSelf: 'stretch', minHeight: 0, minWidth: 0, display: 'flex' }}>
+        <FitToBox>
+          {/* Room under the ring for the bottom bubble's name */}
+          <Box sx={{ pb: '28px', px: {xs: '16px', sm: 0} }}>
+            <BubbleGraph bubbles={bubbles} toChangeCenterIcon={true} showLabels/>
+          </Box>
+        </FitToBox>
+      </Box>
     </Box>
   )
 }
