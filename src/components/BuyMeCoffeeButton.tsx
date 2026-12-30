@@ -40,7 +40,7 @@ export const BuyMeCoffeeButton: React.FC = () => {
         // Centered in the header bar, below the iPhone status bar when there is one
         top: 'calc(50% + env(safe-area-inset-top) / 2)',
         transform: 'translateY(-50%)',
-        right: {xs: 16, sm: 24},
+        right: 24,
         zIndex: 10,
         width: 28,
         height: 28,

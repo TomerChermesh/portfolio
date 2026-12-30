@@ -16,7 +16,7 @@ export const BackButton: React.FC<Props> = ({ onClick }) => {
         // Centered in the header bar, below the iPhone status bar when there is one
         top: 'calc(50% + env(safe-area-inset-top) / 2)',
         transform: 'translateY(-50%)',
-        left: {xs: 16, sm: 24},
+        left: 24,
         zIndex: 10,
         gap: 0.75,
         height: 28,

@@ -118,7 +118,7 @@ function App() {
                         minHeight: 0,
                     }}
                 >
-                    <Container maxWidth='lg' sx={{ position: 'relative', width: '100%', px: {xs: 2, sm: 3}, ...(oneScreen && {height: '100%'}) }}>
+                    <Container maxWidth='lg' sx={{ position: 'relative', width: '100%', px: 3, ...(oneScreen && {height: '100%'}) }}>
                         {view === 'home' && (<HomeBubbleGraph onChangeView={setView}/>)}
                         {view !== 'home' && (
                             <Box sx={{ position: 'relative', ...(oneScreen && {height: '100%'}) }}>

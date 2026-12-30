@@ -27,7 +27,8 @@ const Footer: React.FC = () => {
       <Container
         maxWidth='lg'
         sx={{
-          px: {xs: 2, sm: 3},
+          // Same side margin as the header buttons and the content on every screen
+          px: 3,
           display: 'flex',
           // One line on phones too, so one-screen pages keep their height for content
           flexDirection: 'row',
