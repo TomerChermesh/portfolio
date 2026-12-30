@@ -24,7 +24,8 @@ const LINK_SX = {
 const Footer: React.FC = () => {
   const [feedbackOpen, setFeedbackOpen] = useState<boolean>(false)
   return (
-    <Box component='footer' sx={{ mt: 'auto', py: {xs: 1.5, sm: 3}, flexShrink: 0 }}>
+    // Clear of the iPhone home indicator when the site runs from the home screen
+    <Box component='footer' sx={{ mt: 'auto', pt: {xs: 1.5, sm: 3}, pb: {xs: 'calc(14px + env(safe-area-inset-bottom))', sm: 'calc(24px + env(safe-area-inset-bottom))'}, flexShrink: 0 }}>
       <Container
         maxWidth='lg'
         sx={{
