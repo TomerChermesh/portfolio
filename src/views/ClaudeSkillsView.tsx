@@ -1,5 +1,7 @@
 import { FONT_MONO } from '../constants/style'
 import React, { useState } from 'react'
+import { PhonePager, SECTION_ANCHOR, SectionNav, useSectionSpy, type PagerItem } from '../components/SectionPager'
+import { PHONE_QUERY } from './ProjectsView'
 import {
     Box,
     Button,
@@ -12,6 +14,7 @@ import {
     IconButton,
     Link,
     Typography,
+    useMediaQuery,
 } from '@mui/material'
 import DownloadIcon from '@mui/icons-material/Download'
 import ExtensionIcon from '@mui/icons-material/Extension'
@@ -96,7 +99,31 @@ const InstallDialog: React.FC<{skill: ClaudeSkill | null, onClose: () => void}> 
     </Dialog>
 )
 
-const SkillCard: React.FC<{skill: ClaudeSkill, onInstall: () => void}> = ({ skill, onInstall }) => (
+// The skill's emoji on a glow in its own colour (same as its card in the claude-skills repo), so dark emoji stay visible.
+// Used on the card, in the desktop menu and in the phone's row of icons, so the skill looks the same everywhere
+const EmojiTile: React.FC<{emoji: string, accent: string, size: number}> = ({ emoji, accent, size }) => (
+    <Box
+        aria-hidden
+        sx={{
+            width: size,
+            height: size,
+            flexShrink: 0,
+            borderRadius: `${Math.round(size / 4)}px`,
+            border: `1px solid ${accent}aa`,
+            background: `radial-gradient(circle at 50% 45%, ${accent}66 0%, ${accent}22 55%, #020617 100%)`,
+            boxShadow: `0 0 ${Math.round(size / 3)}px ${accent}40`,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            fontSize: Math.round(size * 0.55),
+            lineHeight: 1,
+        }}
+    >
+        {emoji}
+    </Box>
+)
+
+const SkillCard: React.FC<{skill: ClaudeSkill, onInstall: () => void, fill?: boolean}> = ({ skill, onInstall, fill }) => (
     <Card
         sx={{
             bgcolor: '#020617',
@@ -104,29 +131,16 @@ const SkillCard: React.FC<{skill: ClaudeSkill, onInstall: () => void}> = ({ skil
             border: BORDER,
             boxShadow: '0 18px 50px rgba(15,23,42,0.9)',
             width: '100%',
-            maxWidth: 440,
+            
             display: 'flex',
             flexDirection: 'column',
+            // Phones: as tall as its content, pinned to the top, and scrolls inside only if it is ever taller than the screen
+            ...(fill && {alignSelf: 'flex-start', maxHeight: '100%', minHeight: 0, overflowY: 'auto'}),
         }}
     >
         <CardContent sx={{ p: {xs: 2, sm: 2.5}, flex: 1, display: 'flex', flexDirection: 'column', gap: 1.5 }}>
             <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.25 }}>
-                <Box
-                    sx={{
-                        width: 44,
-                        height: 44,
-                        borderRadius: 2,
-                        border: `1px solid ${skill.accent}aa`,
-                        background: `radial-gradient(circle at 50% 45%, ${skill.accent}66 0%, ${skill.accent}22 55%, #020617 100%)`,
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        fontSize: 24,
-                    }}
-                    aria-hidden
-                >
-                    {skill.emoji}
-                </Box>
+                <EmojiTile emoji={skill.emoji} accent={skill.accent} size={44}/>
                 <Box sx={{ flex: 1 }}>
                     <Typography sx={{ color: TEXT, fontWeight: 600, fontSize: 17 }}>{skill.title}</Typography>
                     <Typography sx={{ color: MUTED, fontSize: 12, fontFamily: FONT_MONO }}>{skill.id}</Typography>
@@ -175,14 +189,18 @@ const SkillCard: React.FC<{skill: ClaudeSkill, onInstall: () => void}> = ({ skil
     </Card>
 )
 
-export const ClaudeSkillsView: React.FC = () => {
-    const [installing, setInstalling] = useState<ClaudeSkill | null>(null)
+const sectionId = (id: string): string => `skill-${id}`
 
+const SKILL_ITEMS: PagerItem[] = CLAUDE_SKILLS.map(skill => ({id: skill.id, name: skill.title, icon: (size: number) => <EmojiTile emoji={skill.emoji} accent={skill.accent} size={size}/>}))
+
+// Same as Projects: a menu at the top on wide screens, one skill at a time on phones
+const DesktopSkills: React.FC<{onInstall: (skill: ClaudeSkill) => void}> = ({ onInstall }) => {
+    const [active, pick] = useSectionSpy(SKILL_ITEMS, sectionId)
     return (
-        <Box sx={{ width: '100%', pt: {xs: 1, sm: 2}, pb: {xs: 4, sm: 4} }}>
-            <Box sx={{ textAlign: 'center', mb: {xs: 3, sm: 4}, px: 2 }}>
-                <Typography variant='h5' sx={{ color: TEXT, fontWeight: 600 }}>Claude Skills</Typography>
-                <Typography sx={{ color: MUTED, fontSize: 14, mt: 1, maxWidth: 560, mx: 'auto' }}>
+        <Box sx={{ width: '100%', pt: 2, pb: 4 }}>
+            <Box sx={{ mb: 3, maxWidth: 620 }}>
+                <Typography component='h1' variant='h5' sx={{ color: TEXT, fontWeight: 600 }}>Claude Skills</Typography>
+                <Typography sx={{ color: MUTED, fontSize: 15, mt: 1 }}>
                     Skills I built for Claude. Add the marketplace once to get every skill and its updates, or download a single skill as a ZIP.
                 </Typography>
                 <Link
@@ -194,24 +212,28 @@ export const ClaudeSkillsView: React.FC = () => {
                     <GitHubIcon sx={{ fontSize: 16 }}/> {CLAUDE_SKILLS_MARKETPLACE}
                 </Link>
             </Box>
-
-            <Box
-                sx={{
-                    display: 'grid',
-                    gridTemplateColumns: {xs: '1fr', md: CLAUDE_SKILLS.length > 1 ? '1fr 1fr' : '1fr'},
-                    gap: 2.5,
-                    justifyItems: 'center',
-                    maxWidth: 800,
-                    mx: 'auto',
-                    px: {xs: 1, sm: 0},
-                }}
-            >
+            <SectionNav items={SKILL_ITEMS} active={active} onPick={pick} label='Claude Skills'/>
+            <Box sx={{ display: 'grid', gridTemplateColumns: {sm: '1fr', md: '1fr 1fr'}, gap: 2.5, alignItems: 'stretch' }}>
                 {CLAUDE_SKILLS.map(skill => (
-                    <SkillCard key={skill.id} skill={skill} onInstall={() => setInstalling(skill)}/>
+                    <Box key={skill.id} id={sectionId(skill.id)} sx={{ ...SECTION_ANCHOR, display: 'flex' }}>
+                        <SkillCard skill={skill} onInstall={() => onInstall(skill)}/>
+                    </Box>
                 ))}
             </Box>
-
-            <InstallDialog skill={installing} onClose={() => setInstalling(null)}/>
         </Box>
+    )
+}
+
+export const ClaudeSkillsView: React.FC = () => {
+    const [installing, setInstalling] = useState<ClaudeSkill | null>(null)
+    const isPhone = useMediaQuery(PHONE_QUERY, {noSsr: true})
+
+    return (
+        <>
+            {isPhone
+                ? <PhonePager title='Claude Skills' items={SKILL_ITEMS} render={i => <SkillCard skill={CLAUDE_SKILLS[i]} onInstall={() => setInstalling(CLAUDE_SKILLS[i])} fill/>}/>
+                : <DesktopSkills onInstall={setInstalling}/>}
+            <InstallDialog skill={installing} onClose={() => setInstalling(null)}/>
+        </>
     )
 }

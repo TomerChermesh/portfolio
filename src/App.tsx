@@ -81,7 +81,7 @@ function App() {
     const goHome = () => setView('home')
     const isPhone = useMediaQuery(PHONE_QUERY, {noSsr: true})
     // Screens that are exactly one screen tall, with nothing to scroll
-    const oneScreen = view === 'home' || view === 'experience' || view === 'activities' || view === 'education' || (isPhone && (view === 'projects' || view === 'interests'))
+    const oneScreen = view === 'home' || view === 'experience' || view === 'activities' || view === 'education' || (isPhone && (view === 'projects' || view === 'interests' || view === 'claude-skills'))
     // Card sliders start at the top, so a card that changes height while sliding never jumps
     const topAligned = view === 'experience' || view === 'activities' || view === 'education'
 

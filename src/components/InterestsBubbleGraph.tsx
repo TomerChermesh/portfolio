@@ -10,6 +10,7 @@ import BeachAccessIcon from '@mui/icons-material/BeachAccess'
 import SportsEsportsIcon from '@mui/icons-material/SportsEsports'
 import LocalAirportIcon from '@mui/icons-material/LocalAirport'
 import Diversity1Icon from '@mui/icons-material/Diversity1'
+import TvIcon from '@mui/icons-material/Tv'
 
 import { BubbleGraph } from './BubbleGraph'
 import { BubbleConfig } from '../types/bubble'
@@ -38,6 +39,11 @@ export const InterestsBubbleGraph: React.FC = () => {
       id: 'gaming',
       label: 'Gaming',
       icon: <SportsEsportsIcon sx={ICON_STYLE} />
+    },
+    {
+      id: 'moviesNTv',
+      label: 'Movies & TV',
+      icon: <TvIcon sx={ICON_STYLE} />
     },
     {
       id: 'stockMarket',

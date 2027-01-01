@@ -1,5 +1,6 @@
-import React, { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { Box, Button, ButtonBase, Card, CardContent, Chip, Typography, useMediaQuery } from '@mui/material'
+import React from 'react'
+import { Box, Button, Card, CardContent, Chip, Typography, useMediaQuery } from '@mui/material'
+import { PhonePager, SECTION_ANCHOR, SectionNav, useSectionSpy, type PagerItem } from '../components/SectionPager'
 import GitHubIcon from '@mui/icons-material/GitHub'
 import OpenInNewIcon from '@mui/icons-material/OpenInNew'
 import { FONT_MONO } from '../constants/style'
@@ -137,218 +138,12 @@ const ProjectRow: React.FC<{project: Project}> = ({ project }) => (
 
 const sectionId = (id: string): string => `project-${id}`
 
-const prefersReducedMotion = (): boolean => window.matchMedia('(prefers-reduced-motion: reduce)').matches
+const PROJECT_ITEMS: PagerItem[] = PROJECTS.map(p => ({id: p.id, name: p.name, icon: (size: number) => <AppIcon project={p} size={size}/>}))
 
-/**
- * Wide screens: a menu that stays at the top while the page scrolls. A click scrolls to that project,
- * and the highlight follows whichever project is on screen.
- */
-const DesktopProjectNav: React.FC<{active: string, onPick: (id: string) => void}> = ({ active, onPick }) => {
-    const barRef = useRef<HTMLDivElement>(null)
-    const itemRefs = useRef<Record<string, HTMLButtonElement | null>>({})
-    const [pill, setPill] = useState<{left: number, width: number} | null>(null)
-
-    // The highlight slides to the active item, measured from the item itself
-    useLayoutEffect(() => {
-        const place = () => {
-            const el = itemRefs.current[active]
-            if (el) setPill({left: el.offsetLeft, width: el.offsetWidth})
-        }
-        place()
-        window.addEventListener('resize', place)
-        return () => window.removeEventListener('resize', place)
-    }, [active])
-
-    // Keep the active item visible when the bar is narrower than its items
-    useEffect(() => {
-        const el = itemRefs.current[active]
-        const bar = barRef.current
-        if (el && bar && bar.scrollWidth > bar.clientWidth) {
-            bar.scrollTo({left: el.offsetLeft - bar.clientWidth / 2 + el.offsetWidth / 2, behavior: prefersReducedMotion() ? 'auto' : 'smooth'})
-        }
-    }, [active])
-
-    return (
-        <Box sx={{ position: 'sticky', top: 12, zIndex: 5, mb: 3, display: 'flex', justifyContent: 'center' }}>
-            <Box
-                component='nav'
-                aria-label='Projects'
-                ref={barRef}
-                sx={{
-                    position: 'relative',
-                    display: 'flex',
-                    gap: 0.5,
-                    p: 0.75,
-                    maxWidth: '100%',
-                    overflowX: 'auto',
-                    scrollbarWidth: 'none',
-                    '&::-webkit-scrollbar': { display: 'none' },
-                    borderRadius: 999,
-                    border: '1px solid rgba(148,163,184,0.3)',
-                    bgcolor: 'rgba(2,6,23,0.82)',
-                    backdropFilter: 'blur(10px)',
-                    boxShadow: '0 10px 30px rgba(0,0,0,0.45)',
-                }}
-            >
-                {pill && (
-                    <Box
-                        aria-hidden
-                        sx={{
-                            position: 'absolute',
-                            top: 6,
-                            bottom: 6,
-                            left: pill.left,
-                            width: pill.width,
-                            borderRadius: 999,
-                            bgcolor: 'rgba(37,99,235,0.22)',
-                            border: '1px solid rgba(96,165,250,0.55)',
-                            transition: 'left 0.3s cubic-bezier(.2,.8,.2,1), width 0.3s cubic-bezier(.2,.8,.2,1)',
-                            '@media (prefers-reduced-motion: reduce)': { transition: 'none' },
-                        }}
-                    />
-                )}
-                {PROJECTS.map(p => (
-                    <ButtonBase
-                        key={p.id}
-                        ref={el => { itemRefs.current[p.id] = el }}
-                        onClick={() => onPick(p.id)}
-                        aria-current={active === p.id ? 'true' : undefined}
-                        sx={{
-                            position: 'relative',
-                            display: 'flex',
-                            alignItems: 'center',
-                            gap: 1,
-                            pl: 0.75,
-                            pr: 1.75,
-                            py: 0.75,
-                            borderRadius: 999,
-                            flexShrink: 0,
-                            color: active === p.id ? '#fff' : '#cbd5e1',
-                            fontSize: 14,
-                            fontWeight: 500,
-                            whiteSpace: 'nowrap',
-                            transition: 'color 0.2s',
-                            '&:hover': { color: '#fff' },
-                            '&.Mui-focusVisible': { outline: '2px solid #60a5fa', outlineOffset: 2 },
-                        }}
-                    >
-                        <AppIcon project={p} size={24}/>
-                        {p.name}
-                    </ButtonBase>
-                ))}
-            </Box>
-        </Box>
-    )
-}
-
-/** Phones: no scrolling. The menu (or a swipe) swaps the one project on screen */
-const PhoneProjects: React.FC = () => {
-    const [index, setIndex] = useState<number>(0)
-    const [direction, setDirection] = useState<1 | -1>(1)
-    const touch = useRef<{x: number, y: number} | null>(null)
-    const swiped = useRef<boolean>(false)
-    const tabRefs = useRef<(HTMLButtonElement | null)[]>([])
-    const project = PROJECTS[index]
-
-    const go = (next: number, focus = false) => {
-        const clamped = Math.max(0, Math.min(PROJECTS.length - 1, next))
-        if (clamped === index) return
-        setDirection(clamped > index ? 1 : -1)
-        setIndex(clamped)
-        if (focus) tabRefs.current[clamped]?.focus()
-    }
-
-    return (
-        <Box sx={{ height: '100%', minHeight: 0, display: 'flex', flexDirection: 'column', gap: 1.5 }}>
-            <Box sx={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', px: 0.5 }}>
-                <Typography component='h1' sx={{ color: TEXT, fontWeight: 600, fontSize: 22 }}>Projects</Typography>
-                <Typography aria-hidden sx={{ color: MUTED, fontSize: 13, fontVariantNumeric: 'tabular-nums' }}>{index + 1} / {PROJECTS.length}</Typography>
-            </Box>
-
-            <Box
-                role='tablist'
-                aria-label='Projects'
-                onKeyDown={e => {
-                    if (e.key === 'ArrowRight') { e.preventDefault(); go(index + 1, true) }
-                    if (e.key === 'ArrowLeft') { e.preventDefault(); go(index - 1, true) }
-                }}
-                sx={{ display: 'flex', justifyContent: 'space-between', gap: 0.75, px: 0.25 }}
-            >
-                {PROJECTS.map((p, i) => {
-                    const selected = i === index
-                    return (
-                        <ButtonBase
-                            key={p.id}
-                            ref={el => { tabRefs.current[i] = el }}
-                            role='tab'
-                            id={`tab-${p.id}`}
-                            aria-selected={selected}
-                            aria-controls='project-panel'
-                            aria-label={p.name}
-                            tabIndex={selected ? 0 : -1}
-                            onClick={() => go(i)}
-                            sx={{
-                                flex: '1 1 0',
-                                minWidth: 0,
-                                maxWidth: 46,
-                                p: '2px',
-                                borderRadius: '12px',
-                                border: '2px solid',
-                                borderColor: selected ? '#60a5fa' : 'transparent',
-                                opacity: selected ? 1 : 0.6,
-                                transform: selected ? 'scale(1.06)' : 'none',
-                                transition: 'opacity 0.2s, transform 0.2s, border-color 0.2s',
-                                '&.Mui-focusVisible': { outline: '2px solid #93c5fd', outlineOffset: 2 },
-                            }}
-                        >
-                            <Box sx={{ width: '100%', aspectRatio: '1', '& img': { width: '100% !important', height: '100% !important' } }}>
-                                <AppIcon project={p} size={36}/>
-                            </Box>
-                        </ButtonBase>
-                    )
-                })}
-            </Box>
-
-            <Box
-                id='project-panel'
-                role='tabpanel'
-                aria-labelledby={`tab-${project.id}`}
-                onTouchStart={e => { touch.current = {x: e.touches[0].clientX, y: e.touches[0].clientY}; swiped.current = false }}
-                onTouchEnd={e => {
-                    const start = touch.current
-                    touch.current = null
-                    if (!start) return
-                    const dx = e.changedTouches[0].clientX - start.x
-                    const dy = e.changedTouches[0].clientY - start.y
-                    if (Math.abs(dx) > 10 || Math.abs(dy) > 10) swiped.current = true
-                    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) go(index + (dx < 0 ? 1 : -1))
-                }}
-                // A swipe that ends on the screenshot or a button must not also open it
-                onClickCapture={e => {
-                    if (swiped.current) { e.preventDefault(); e.stopPropagation() }
-                    swiped.current = false
-                }}
-                // Horizontal swipes belong to the panel, so the browser doesn't take them as "back" or "forward"
-                sx={{ flex: 1, minHeight: 0, display: 'flex', touchAction: 'pan-y', overscrollBehaviorX: 'none' }}
-            >
-                <Box
-                    key={project.id}
-                    sx={{
-                        flex: 1,
-                        minHeight: 0,
-                        display: 'flex',
-                        animation: `${direction === 1 ? 'projectInRight' : 'projectInLeft'} 0.28s cubic-bezier(.2,.8,.2,1)`,
-                        '@keyframes projectInRight': { from: { opacity: 0, transform: 'translateX(24px)' }, to: { opacity: 1, transform: 'none' } },
-                        '@keyframes projectInLeft': { from: { opacity: 0, transform: 'translateX(-24px)' }, to: { opacity: 1, transform: 'none' } },
-                        '@media (prefers-reduced-motion: reduce)': { animation: 'none' },
-                    }}
-                >
-                    <ProjectCard project={project} fill/>
-                </Box>
-            </Box>
-        </Box>
-    )
-}
+/** Phones: no scrolling. The icons (or a swipe) swap the one project on screen */
+const PhoneProjects: React.FC = () => (
+    <PhonePager title='Projects' items={PROJECT_ITEMS} render={i => <ProjectCard project={PROJECTS[i]} fill/>}/>
+)
 
 const DesktopProjects: React.FC = () => {
     const withShots: Project[] = PROJECTS.filter(p => p.screenshot && p.url)
@@ -356,36 +151,8 @@ const DesktopProjects: React.FC = () => {
     const featured = withShots.slice(0, 2)
     const apps = withShots.slice(2)
     const others: Project[] = PROJECTS.filter(p => !withShots.includes(p))
-    const [active, setActive] = useState<string>(PROJECTS[0].id)
-    const lockUntil = useRef<number>(0)
-
-    // Follow the project closest to the top of the screen
-    useEffect(() => {
-        const onScroll = () => {
-            if (Date.now() < lockUntil.current) return
-            const line = 140
-            let current = PROJECTS[0].id
-            for (const p of PROJECTS) {
-                const el = document.getElementById(sectionId(p.id))
-                if (el && el.getBoundingClientRect().top <= line) current = p.id
-            }
-            // At the very bottom, the last project wins even if it never reaches the line
-            if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) current = PROJECTS[PROJECTS.length - 1].id
-            setActive(current)
-        }
-        onScroll()
-        window.addEventListener('scroll', onScroll, {passive: true})
-        return () => window.removeEventListener('scroll', onScroll)
-    }, [])
-
-    const pick = (id: string) => {
-        setActive(id)
-        // Hold the highlight on the picked project while the page scrolls to it
-        lockUntil.current = Date.now() + 900
-        document.getElementById(sectionId(id))?.scrollIntoView({behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start'})
-    }
-
-    const anchor = {scrollMarginTop: '88px'}
+    const [active, pick] = useSectionSpy(PROJECT_ITEMS, sectionId)
+    const anchor = SECTION_ANCHOR
 
     return (
         <Box sx={{ width: '100%', pt: 2, pb: 4 }}>
@@ -395,7 +162,7 @@ const DesktopProjects: React.FC = () => {
                     Apps I designed and built on my own. Open the live ones, or read the code on GitHub.
                 </Typography>
             </Box>
-            <DesktopProjectNav active={active} onPick={pick}/>
+            <SectionNav items={PROJECT_ITEMS} active={active} onPick={pick} label='Projects'/>
             <Box sx={{ display: 'grid', gap: 2.5 }}>
                 {featured.map((p, i) => <Box key={p.id} id={sectionId(p.id)} sx={anchor}><ProjectCard project={p} featured flip={i % 2 === 1}/></Box>)}
             </Box>
